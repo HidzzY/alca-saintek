@@ -44,7 +44,9 @@ jobs:
 
       - name: Init Capacitor and add Android
         run: |
-          npx cap init "Alca Saintek" id.my.alca.saintek --web-dir=dist
+          cat > capacitor.config.json <<'EOF'
+          {"appId":"id.my.alca.saintek","appName":"Alca Saintek","webDir":"dist"}
+          EOF
           npx cap add android
           npx cap sync android
 
