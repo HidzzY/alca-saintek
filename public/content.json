@@ -1,0 +1,3097 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-26",
+  "subjects": [
+    {
+      "id": "matematika",
+      "name": "Matematika",
+      "shortName": "Mat",
+      "tagline": "Logika, aljabar, bangun datar, dan peluang",
+      "description": "Dari hitung bilangan pecahan sampai trigonometri segitiga siku-siku dan peluang kejadian.",
+      "accentHex": "#2563EB",
+      "chapters": [
+        {
+          "id": "mat-bilangan",
+          "subjectId": "matematika",
+          "order": 1,
+          "title": "Bilangan & Operasi",
+          "level": "SMP",
+          "durationMinutes": 8,
+          "summary": "Pahami aturan hitung bilangan bulat, pecahan, pangkat, dan akar tanpa ketukar tanda.",
+          "intro": [
+            "Hampir semua soal Matematika dan sains ujung-ujungnya balik ke hitung bilangan. Kalau dasar urutan operasi dan tanda minus sudah beres, bab lain bakal terasa jauh lebih ringan.",
+            "Di bab ini kita rapikan tiga hal yang paling sering bikin salah hitung: tanda negatif saat dikali atau dibagi, cara nyamain penyebut pecahan, dan sifat pangkat sederhana."
+          ],
+          "keyConcepts": [
+            {
+              "heading": "Urutan Operasi Hitung",
+              "body": "Kerjakan yang di dalam kurung dulu, lalu pangkat atau akar, lanjut kali dan bagi (dari kiri ke kanan), terakhir baru tambah dan kurang (dari kiri ke kanan)."
+            },
+            {
+              "heading": "Aturan Tanda Bilangan Bulat",
+              "body": "Kalau tandanya sama (+ dengan +, atau − dengan −), hasil kali atau baginya selalu positif. Kalau tandanya beda (+ dengan −), hasilnya selalu negatif."
+            },
+            {
+              "heading": "Pecahan & Penyebut Sama",
+              "body": "Penjumlahan atau pengurangan pecahan wajib menyamakan penyebut lewat KPK. Kalau perkalian cukup kali pembilang sama pembilang, penyebut sama penyebut. Untuk pembagian, balik pecahan kedua lalu ubah jadi perkalian."
+            },
+            {
+              "heading": "Sifat Pangkat Dasar",
+              "body": "Saat basisnya sama, perkalian pangkat tinggal dijumlahkan dan pembagian tinggal dikurangkan. Ingat juga bilangan bukan nol berpangkat 0 selalu bernilai 1."
+            }
+          ],
+          "formulas": [
+            {
+              "id": "mat-bil-f1",
+              "name": "Tambah & Kurang Pecahan",
+              "latex": "\\frac{a}{b} \\pm \\frac{c}{d} = \\frac{ad \\pm bc}{bd}",
+              "note": "Bisa langsung dipakai kalau belum sempat cari KPK, lalu sederhanakan hasilnya.",
+              "variables": "a, c = pembilang; b, d = penyebut (b, d ≠ 0)"
+            },
+            {
+              "id": "mat-bil-f2",
+              "name": "Pembagian Pecahan",
+              "latex": "\\frac{a}{b} \\div \\frac{c}{d} = \\frac{a}{b} \\times \\frac{d}{c}",
+              "note": "Cukup balik posisi pembilang dan penyebut pecahan kedua.",
+              "variables": "b, c, d ≠ 0"
+            },
+            {
+              "id": "mat-bil-f3",
+              "name": "Perkalian & Pembagian Pangkat",
+              "latex": "a^m \\cdot a^n = a^{m+n} \\qquad \\frac{a^m}{a^n} = a^{m-n}",
+              "note": "Berlaku hanya kalau bilangan pokok (a) sama persis.",
+              "variables": "a ≠ 0; m, n = eksponen"
+            },
+            {
+              "id": "mat-bil-f4",
+              "name": "Pangkat Negatif & Nol",
+              "latex": "a^0 = 1 \\qquad a^{-n} = \\frac{1}{a^n}",
+              "note": "Pangkat negatif bukan berarti hasilnya negatif, melainkan pindah jadi penyebut.",
+              "variables": "a ≠ 0"
+            }
+          ],
+          "examples": [
+            {
+              "id": "mat-bil-e1",
+              "title": "Campuran Bilangan Bulat & Urutan Operasi",
+              "problem": "Hitung nilai dari:",
+              "problemLatex": "-12 + 4 \\times (3 - 8) \\div 2",
+              "steps": [
+                {
+                  "explanation": "Kerjakan yang di dalam kurung dulu.",
+                  "latex": "3 - 8 = -5"
+                },
+                {
+                  "explanation": "Lanjut perkalian dari kiri.",
+                  "latex": "4 \\times (-5) = -20"
+                },
+                {
+                  "explanation": "Bagi hasilnya dengan 2.",
+                  "latex": "-20 \\div 2 = -10"
+                },
+                {
+                  "explanation": "Terakhir jumlahkan dengan −12.",
+                  "latex": "-12 + (-10) = -22"
+                }
+              ],
+              "finalAnswer": "-22"
+            },
+            {
+              "id": "mat-bil-e2",
+              "title": "Operasi Pecahan Campuran",
+              "problem": "Tentukan hasil paling sederhana dari:",
+              "problemLatex": "\\frac{3}{4} + \\frac{1}{2} \\div \\frac{2}{3}",
+              "steps": [
+                {
+                  "explanation": "Kerjakan pembagian lebih dulu dengan membalik pecahan kedua.",
+                  "latex": "\\frac{1}{2} \\div \\frac{2}{3} = \\frac{1}{2} \\times \\frac{3}{2} = \\frac{3}{4}"
+                },
+                {
+                  "explanation": "Jumlahkan dengan pecahan pertama karena penyebutnya sudah sama.",
+                  "latex": "\\frac{3}{4} + \\frac{3}{4} = \\frac{6}{4}"
+                },
+                {
+                  "explanation": "Sederhanakan dengan membagi pembilang dan penyebut oleh 2.",
+                  "latex": "\\frac{6}{4} = \\frac{3}{2} = 1\\frac{1}{2}"
+                }
+              ],
+              "finalAnswer": "3/2 atau 1 1/2"
+            }
+          ],
+          "tips": [
+            "Kalau ketemu tanda minus beruntun seperti 5 − (−3), ubah langsung jadi 5 + 3 biar nggak bingung.",
+            "Jangan pernah langsung menjumlahkan pembilang dan penyebut pada pecahan: 1/2 + 1/3 bukan 2/5, tapi 5/6."
+          ]
+        },
+        {
+          "id": "mat-aljabar",
+          "subjectId": "matematika",
+          "order": 2,
+          "title": "Aljabar Dasar",
+          "level": "SMP",
+          "durationMinutes": 9,
+          "summary": "Kenalan sama variabel, suku sejenis, perkalian kurung, dan pemfaktoran ringan.",
+          "intro": [
+            "Aljabar itu sebenarnya cuma cara menulis angka yang belum kita tahu nilainya pakai huruf seperti x atau y. Aturan hitungnya sama persis kayak angka biasa.",
+            "Kunci supaya lancar di aljabar adalah teliti mengelompokkan suku sejenis dan nggak lupa mengalikan semua suku di dalam kurung."
+          ],
+          "keyConcepts": [
+            {
+              "heading": "Variabel, Koefisien, Konstanta",
+              "body": "Pada bentuk 5x − 3, huruf x disebut variabel, angka 5 disebut koefisien (pengali x), dan −3 disebut konstanta (angka berdiri sendiri)."
+            },
+            {
+              "heading": "Suku Sejenis",
+              "body": "Hanya suku dengan variabel dan pangkat persis sama yang boleh ditambah atau dikurang. Misalnya 4x + 2x = 6x, tapi 4x + 2x² tidak bisa digabung."
+            },
+            {
+              "heading": "Sifat Distributif (Buka Kurung)",
+              "body": "Saat ada pengali di luar kurung, kalikan ke setiap suku di dalam kurung. Hati-hati kalau di luar kurung ada tanda minus karena akan membalik semua tanda di dalamnya."
+            },
+            {
+              "heading": "Identitas Kuadrat Populer",
+              "body": "Tiga pola aljabar seperti (a+b)², (a−b)², dan selisih kuadrat a² − b² sangat sering muncul untuk menyederhanakan soal dan memfaktorkan."
+            }
+          ],
+          "formulas": [
+            {
+              "id": "mat-alj-f1",
+              "name": "Sifat Distributif",
+              "latex": "a(b + c) = ab + ac",
+              "note": "Kalikan a ke b sekaligus ke c."
+            },
+            {
+              "id": "mat-alj-f2",
+              "name": "Kuadrat Jumlah",
+              "latex": "(a + b)^2 = a^2 + 2ab + b^2",
+              "note": "Jangan lupa suku tengah 2ab — ini kesalahan yang paling sering terjadi."
+            },
+            {
+              "id": "mat-alj-f3",
+              "name": "Kuadrat Selisih",
+              "latex": "(a - b)^2 = a^2 - 2ab + b^2",
+              "note": "Suku tengahnya minus, tapi suku terakhir b² tetap positif."
+            },
+            {
+              "id": "mat-alj-f4",
+              "name": "Selisih Kuadrat",
+              "latex": "a^2 - b^2 = (a + b)(a - b)",
+              "note": "Dipakai buat memfaktorkan atau ngitung cepat seperti 52 × 48 = 50² − 2²."
+            }
+          ],
+          "examples": [
+            {
+              "id": "mat-alj-e1",
+              "title": "Menyederhanakan Bentuk Aljabar",
+              "problem": "Sederhanakan bentuk berikut:",
+              "problemLatex": "3(2x - 4) - 2(x - 5)",
+              "steps": [
+                {
+                  "explanation": "Buka kurung pertama dengan mengalikan 3 ke setiap suku.",
+                  "latex": "3(2x - 4) = 6x - 12"
+                },
+                {
+                  "explanation": "Buka kurung kedua dengan mengalikan −2 (ingat −2 × −5 = +10).",
+                  "latex": "-2(x - 5) = -2x + 10"
+                },
+                {
+                  "explanation": "Gabungkan suku sejenis (x dengan x, angka dengan angka).",
+                  "latex": "(6x - 2x) + (-12 + 10) = 4x - 2"
+                }
+              ],
+              "finalAnswer": "4x - 2"
+            },
+            {
+              "id": "mat-alj-e2",
+              "title": "Perkalian Dua Suku Dua",
+              "problem": "Jabarkan dan sederhanakan:",
+              "problemLatex": "(x + 3)(x - 7)",
+              "steps": [
+                {
+                  "explanation": "Kalikan suku pertama dengan semua suku di kurung kedua.",
+                  "latex": "x(x - 7) = x^2 - 7x"
+                },
+                {
+                  "explanation": "Kalikan suku kedua dengan semua suku di kurung kedua.",
+                  "latex": "3(x - 7) = 3x - 21"
+                },
+                {
+                  "explanation": "Jumlahkan dan gabungkan suku x.",
+                  "latex": "x^2 - 7x + 3x - 21 = x^2 - 4x - 21"
+                }
+              ],
+              "finalAnswer": "x² - 4x - 21"
+            }
+          ],
+          "tips": [
+            "Cek jawabanmu pakai substitusi angka kecil, misalnya x = 2. Nilai sebelum dan sesudah disederhanakan harus sama.",
+            "Ingat: (x + 3)² itu x² + 6x + 9, bukan x² + 9."
+          ]
+        },
+        {
+          "id": "mat-linear",
+          "subjectId": "matematika",
+          "order": 3,
+          "title": "Persamaan Linear",
+          "level": "SMP–SMA",
+          "durationMinutes": 10,
+          "summary": "Cara nyari nilai x pada satu persamaan (PLSV) maupun dua persamaan sekaligus (SPLDV).",
+          "intro": [
+            "Persamaan linear itu ibarat timbangan yang harus tetap seimbang. Apapun yang kamu lakukan di sisi kiri tanda sama dengan, lakukan juga di sisi kanan.",
+            "Untuk dua variabel (x dan y), kamu butuh dua persamaan. Metode paling praktis di ujian biasanya eliminasi (hilangkan satu huruf) lalu substitusi (masukkan nilainya)."
+          ],
+          "keyConcepts": [
+            {
+              "heading": "Prinsip Pindah Ruas",
+              "body": "Sebenarnya \"pindah ruas\" itu cara cepat dari mengoperasikan kedua sisi dengan kebalikannya. Tambah jadi kurang, kali jadi bagi."
+            },
+            {
+              "heading": "Gradien Garis Lurus",
+              "body": "Pada bentuk y = mx + c, nilai m menunjukkan kemiringan garis (gradien) dan c menunjukkan titik potong garis di sumbu y."
+            },
+            {
+              "heading": "Eliminasi & Substitusi (SPLDV)",
+              "body": "Untuk mencari x dan y, samakan dulu koefisien salah satu variabel lalu kurangkan atau jumlahkan kedua persamaan sampai satu variabel hilang. Setelah ketemu satu angka, masukkan ke persamaan paling sederhana."
+            },
+            {
+              "heading": "Catatan Pertidaksamaan",
+              "body": "Kalau mengalikan atau membagi kedua sisi pertidaksamaan (<, >, ≤, ≥) dengan bilangan negatif, arah tandanya wajib dibalik."
+            }
+          ],
+          "formulas": [
+            {
+              "id": "mat-lin-f1",
+              "name": "Bentuk Umum Garis Lurus",
+              "latex": "y = mx + c",
+              "note": "Jika m > 0 garis naik ke kanan, jika m < 0 garis turun ke kanan.",
+              "variables": "m = gradien; c = titik potong sumbu-y"
+            },
+            {
+              "id": "mat-lin-f2",
+              "name": "Gradien Melalui Dua Titik",
+              "latex": "m = \\frac{y_2 - y_1}{x_2 - x_1}",
+              "note": "Urutan pengurangan atas dan bawah harus konsisten.",
+              "variables": "(x₁, y₁) dan (x₂, y₂) = dua titik pada garis"
+            },
+            {
+              "id": "mat-lin-f3",
+              "name": "Bentuk Umum SPLDV",
+              "latex": "\\begin{cases} a_1x + b_1y = c_1 \\\\ a_2x + b_2y = c_2 \\end{cases}",
+              "note": "Selesaikan dengan metode eliminasi, substitusi, atau gabungan keduanya."
+            }
+          ],
+          "examples": [
+            {
+              "id": "mat-lin-e1",
+              "title": "Persamaan Linear Satu Variabel (PLSV)",
+              "problem": "Cari nilai x dari persamaan:",
+              "problemLatex": "5x - 7 = 2x + 8",
+              "steps": [
+                {
+                  "explanation": "Kumpulkan suku x di kiri dengan mengurangkan 2x dari kedua sisi.",
+                  "latex": "3x - 7 = 8"
+                },
+                {
+                  "explanation": "Tambahkan 7 ke kedua sisi agar suku x sendirian.",
+                  "latex": "3x = 15"
+                },
+                {
+                  "explanation": "Bagi kedua sisi dengan 3.",
+                  "latex": "x = \\frac{15}{3} = 5"
+                }
+              ],
+              "finalAnswer": "x = 5"
+            },
+            {
+              "id": "mat-lin-e2",
+              "title": "SPLDV dengan Eliminasi & Substitusi",
+              "problem": "Tentukan nilai x dan y dari sistem persamaan berikut:",
+              "problemLatex": "\\begin{cases} x + y = 10 \\\\ 2x - y = 5 \\end{cases}",
+              "steps": [
+                {
+                  "explanation": "Koefisien y sudah +1 dan −1, jadi langsung jumlahkan kedua persamaan untuk menghilangkan y.",
+                  "latex": "(x + 2x) + (y - y) = 10 + 5 \\implies 3x = 15"
+                },
+                {
+                  "explanation": "Bagi dengan 3 untuk mendapatkan x.",
+                  "latex": "x = 5"
+                },
+                {
+                  "explanation": "Substitusikan x = 5 ke persamaan pertama x + y = 10.",
+                  "latex": "5 + y = 10 \\implies y = 5"
+                },
+                {
+                  "explanation": "Cek ke persamaan kedua: 2(5) − 5 = 10 − 5 = 5 (cocok).",
+                  "latex": "(x, y) = (5, 5)"
+                }
+              ],
+              "finalAnswer": "x = 5 dan y = 5"
+            }
+          ],
+          "tips": [
+            "Selalu masukkan ulang jawaban ke persamaan awal — butuh 5 detik doang buat mastiin nggak salah tanda.",
+            "Pada soal cerita harga barang, beri nama variabel yang jelas, misalnya b untuk buku dan p untuk pulpen."
+          ]
+        },
+        {
+          "id": "mat-geometri",
+          "subjectId": "matematika",
+          "order": 4,
+          "title": "Geometri & Bangun Datar",
+          "level": "SMP",
+          "durationMinutes": 9,
+          "summary": "Rumus keliling dan luas bangun datar utama plus strategi memecah bangun gabungan.",
+          "intro": [
+            "Keliling itu gampangnya panjang pagar yang mengelilingi bangun dari luar, sedangkan luas itu ukuran bidang di dalamnya. Jangan sampai kebalik!",
+            "Kalau ketemu bangun aneh atau gabungan, tinggal potong jadi bangun sederhana seperti persegi panjang, segitiga, atau setengah lingkaran lalu jumlahkan luasnya."
+          ],
+          "keyConcepts": [
+            {
+              "heading": "Keliling vs Luas",
+              "body": "Satuan keliling selalu pangkat satu (cm, m), sedangkan satuan luas selalu persegi (cm², m²). Untuk bangun gabungan, keliling hanya menghitung sisi paling luar."
+            },
+            {
+              "heading": "Alas & Tinggi Harus Tegak Lurus",
+              "body": "Pada segitiga, jajar genjang, dan trapesium, tinggi selalu membentuk sudut 90° terhadap alas — bukan sisi miringnya."
+            },
+            {
+              "heading": "Pemilihan Nilai Pi (π)",
+              "body": "Pakai π = 22/7 kalau jari-jari (r) atau diameter (d) merupakan kelipatan 7 biar gampang dicoret. Selain itu, pakai π = 3,14."
+            }
+          ],
+          "formulas": [
+            {
+              "id": "mat-geo-f1",
+              "name": "Segitiga",
+              "latex": "L = \\frac{1}{2} \\times a \\times t",
+              "note": "Alas (a) dan tinggi (t) harus saling tegak lurus.",
+              "variables": "a = alas; t = tinggi"
+            },
+            {
+              "id": "mat-geo-f2",
+              "name": "Trapesium",
+              "latex": "L = \\frac{(a + b)}{2} \\times t",
+              "note": "Jumlahkan dua sisi sejajar dulu, baru bagi dua dan kali tinggi.",
+              "variables": "a, b = sisi sejajar; t = tinggi"
+            },
+            {
+              "id": "mat-geo-f3",
+              "name": "Belah Ketupat & Layang-Layang",
+              "latex": "L = \\frac{1}{2} \\times d_1 \\times d_2",
+              "note": "Keduanya punya diagonal yang saling tegak lurus.",
+              "variables": "d₁, d₂ = panjang kedua diagonal"
+            },
+            {
+              "id": "mat-geo-f4",
+              "name": "Lingkaran (Keliling & Luas)",
+              "latex": "K = 2\\pi r = \\pi d \\qquad L = \\pi r^2",
+              "note": "Ingat diameter d = 2r. Kalau soal kasih diameter, bagi dua dulu sebelum hitung luas.",
+              "variables": "r = jari-jari; d = diameter; π ≈ 22/7 atau 3,14"
+            }
+          ],
+          "examples": [
+            {
+              "id": "mat-geo-e1",
+              "title": "Luas Trapesium Siku-Siku",
+              "problem": "Sebuah trapesium punya sisi sejajar 12 cm dan 18 cm dengan tinggi 8 cm. Hitung luasnya.",
+              "steps": [
+                {
+                  "explanation": "Jumlahkan kedua sisi sejajar.",
+                  "latex": "a + b = 12 + 18 = 30\\text{ cm}"
+                },
+                {
+                  "explanation": "Masukkan ke rumus luas trapesium.",
+                  "latex": "L = \\frac{30}{2} \\times 8 = 15 \\times 8 = 120\\text{ cm}^2"
+                }
+              ],
+              "finalAnswer": "120 cm²"
+            },
+            {
+              "id": "mat-geo-e2",
+              "title": "Luas & Keliling Lingkaran dari Diameter",
+              "problem": "Sebuah taman berbentuk lingkaran berdiameter 28 m. Hitung keliling dan luasnya.",
+              "steps": [
+                {
+                  "explanation": "Ubah diameter menjadi jari-jari.",
+                  "latex": "r = \\frac{d}{2} = \\frac{28}{2} = 14\\text{ m}"
+                },
+                {
+                  "explanation": "Karena 14 kelipatan 7, pakai π = 22/7 untuk keliling.",
+                  "latex": "K = \\frac{22}{7} \\times 28 = 22 \\times 4 = 88\\text{ m}"
+                },
+                {
+                  "explanation": "Hitung luas taman dengan jari-jari 14 m.",
+                  "latex": "L = \\frac{22}{7} \\times 14 \\times 14 = 22 \\times 2 \\times 14 = 616\\text{ m}^2"
+                }
+              ],
+              "finalAnswer": "Keliling 88 m dan Luas 616 m²"
+            }
+          ],
+          "tips": [
+            "Cek dulu apakah soal menyebut jari-jari (r) atau diameter (d) — ini jebakan paling klasik di soal lingkaran.",
+            "Di soal segitiga siku-siku, alas dan tinggi langsung merupakan dua sisi yang mengapit sudut 90°."
+          ]
+        },
+        {
+          "id": "mat-pythagoras",
+          "subjectId": "matematika",
+          "order": 5,
+          "title": "Pythagoras & Trigonometri Dasar",
+          "level": "SMP–SMA",
+          "durationMinutes": 10,
+          "summary": "Hitung sisi miring segitiga siku-siku dan perbandingan sin, cos, tan sudut istimewa.",
+          "intro": [
+            "Teorema Pythagoras dan trigonometri dasar sama-sama hidup di segitiga siku-siku. Bedanya: Pythagoras dipakai kalau dua sisi diketahui, sedangkan trigonometri dipakai kalau satu sisi dan satu sudut diketahui.",
+            "Hafalkan tripel Pythagoras populer dan sudut istimewa (30°, 45°, 60°), nanti soal tangga bersandar atau tinggi tiang langsung beres dalam hitungan detik."
+          ],
+          "keyConcepts": [
+            {
+              "heading": "Sisi Miring (Hipotenusa)",
+              "body": "Sisi miring (c) selalu terletak di depan sudut siku-siku 90° dan merupakan sisi paling panjang. Saat mencari sisi tegak, jangan lupa pakai tanda kurang (c² − a²)."
+            },
+            {
+              "heading": "Tripel Pythagoras Sering Keluar",
+              "body": "Tiga pasangan wajib hafal beserta kelipatannya: (3, 4, 5), (5, 12, 13), (7, 24, 25), dan (8, 15, 17)."
+            },
+            {
+              "heading": "Jembatan Keledai Trigonometri",
+              "body": "Lihat posisi sudut θ: sisi di depan sudut (de), sisi di samping sudut yang menempel (sa), dan sisi miring (mi). Sindemi = de/mi, Kosami = sa/mi, Tandesa = de/sa."
+            },
+            {
+              "heading": "Nilai Sudut Istimewa",
+              "body": "Sin 30° = 1/2, sin 45° = √2/2, sin 60° = √3/2. Untuk cos tinggal dibalik urutannya: cos 30° = √3/2, cos 45° = √2/2, cos 60° = 1/2. Sedangkan tan 30° = √3/3, tan 45° = 1, tan 60° = √3."
+            }
+          ],
+          "formulas": [
+            {
+              "id": "mat-pyt-f1",
+              "name": "Teorema Pythagoras",
+              "latex": "c^2 = a^2 + b^2",
+              "note": "Untuk mencari sisi tegak: a² = c² − b².",
+              "variables": "c = sisi miring (hipotenusa); a, b = sisi siku-siku"
+            },
+            {
+              "id": "mat-pyt-f2",
+              "name": "Perbandingan Trigonometri",
+              "latex": "\\sin\\theta = \\frac{\\text{de}}{\\text{mi}} \\quad \\cos\\theta = \\frac{\\text{sa}}{\\text{mi}} \\quad \\tan\\theta = \\frac{\\text{de}}{\\text{sa}}",
+              "note": "Berlaku khusus pada segitiga siku-siku untuk sudut lancip θ.",
+              "variables": "de = depan sudut; sa = samping sudut; mi = sisi miring"
+            },
+            {
+              "id": "mat-pyt-f3",
+              "name": "Identitas Dasar",
+              "latex": "\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta} \\qquad \\sin^2\\theta + \\cos^2\\theta = 1",
+              "note": "Dasar untuk soal trigonometri tingkat awal SMA."
+            }
+          ],
+          "examples": [
+            {
+              "id": "mat-pyt-e1",
+              "title": "Mencari Tinggi Dinding dengan Tangga",
+              "problem": "Tangga sepanjang 10 m disandarkan ke dinding. Jarak kaki tangga ke dinding adalah 6 m. Berapa tinggi dinding yang dicapai ujung tangga?",
+              "steps": [
+                {
+                  "explanation": "Panjang tangga adalah sisi miring (c = 10 m) dan jarak lantai adalah sisi alas (a = 6 m).",
+                  "latex": "t^2 = c^2 - a^2"
+                },
+                {
+                  "explanation": "Substitusikan nilai yang diketahui.",
+                  "latex": "t^2 = 10^2 - 6^2 = 100 - 36 = 64"
+                },
+                {
+                  "explanation": "Tarik akar kuadrat (ambil nilai positif).",
+                  "latex": "t = \\sqrt{64} = 8\\text{ m}"
+                }
+              ],
+              "finalAnswer": "8 m"
+            },
+            {
+              "id": "mat-pyt-e2",
+              "title": "Tinggi Tiang Pakai Tan Sudut Istimewa",
+              "problem": "Dari jarak 12 m di tanah datar, puncak sebuah tiang terlihat dengan sudut elevasi 60° (abaikan tinggi pengamat). Berapa tinggi tiang tersebut?",
+              "steps": [
+                {
+                  "explanation": "Tinggi tiang adalah sisi depan sudut 60° (de) dan jarak 12 m adalah sisi samping (sa). Jadi pakai tan.",
+                  "latex": "\\tan 60^\\circ = \\frac{h}{12}"
+                },
+                {
+                  "explanation": "Substitusikan nilai tan 60° = √3.",
+                  "latex": "\\sqrt{3} = \\frac{h}{12}"
+                },
+                {
+                  "explanation": "Kalikan kedua sisi dengan 12.",
+                  "latex": "h = 12\\sqrt{3}\\text{ m} \\approx 20{,}78\\text{ m}"
+                }
+              ],
+              "finalAnswer": "12√3 m (sekitar 20,78 m)"
+            }
+          ],
+          "tips": [
+            "Gambar dulu segitiganya sebentar lalu tandai sudut siku-siku dan sudut θ. Jauh lebih jarang ketukar antara depan dan samping.",
+            "Di kalkulator ilmiah Alca Saintek, pastikan mode sudutnya \"DER\" (derajat) saat menghitung sin 30°, cos 60°, dan semacamnya."
+          ]
+        },
+        {
+          "id": "mat-statistika",
+          "subjectId": "matematika",
+          "order": 6,
+          "title": "Statistika & Peluang",
+          "level": "SMP–SMA",
+          "durationMinutes": 9,
+          "summary": "Baca data pakai mean, median, modus, dan hitung peluang kejadian sederhana.",
+          "intro": [
+            "Statistika itu seni merangkum banyak angka supaya cepat kebaca: rata-ratanya berapa, nilai tengahnya di mana, dan angka mana yang paling sering muncul.",
+            "Peluang ngukur seberapa besar kemungkinan sesuatu terjadi, nilainya selalu di antara 0 (mustahil) sampai 1 (pasti terjadi)."
+          ],
+          "keyConcepts": [
+            {
+              "heading": "Mean, Median, Modus",
+              "body": "Mean adalah rata-rata (jumlah semua data dibagi banyaknya data). Median adalah nilai tengah setelah data diurutkan dari terkecil ke terbesar. Modus adalah nilai yang paling sering muncul."
+            },
+            {
+              "heading": "Jangkauan (Range)",
+              "body": "Selisih antara nilai data paling besar dengan paling kecil. Semakin besar jangkauannya, semakin menyebar datanya."
+            },
+            {
+              "heading": "Ruang Sampel & Peluang",
+              "body": "Ruang sampel (S) adalah himpunan semua hasil yang mungkin terjadi. Contoh: satu dadu punya n(S) = 6, dua koin punya n(S) = 4, dua dadu punya n(S) = 36."
+            },
+            {
+              "heading": "Peluang Komplemen",
+              "body": "Peluang suatu kejadian TIDAK terjadi sama dengan 1 dikurangi peluang kejadian itu terjadi."
+            }
+          ],
+          "formulas": [
+            {
+              "id": "mat-sta-f1",
+              "name": "Mean (Rata-Rata)",
+              "latex": "\\bar{x} = \\frac{\\sum x_i}{n}",
+              "note": "Jika ada data frekuensi, kalikan nilai dengan frekuensinya dulu lalu bagi total frekuensi.",
+              "variables": "Σxᵢ = jumlah seluruh data; n = banyak data"
+            },
+            {
+              "id": "mat-sta-f2",
+              "name": "Jangkauan Data",
+              "latex": "R = x_{\\max} - x_{\\min}",
+              "note": "Data wajib dilihat nilai tertinggi dan terendahnya."
+            },
+            {
+              "id": "mat-sta-f3",
+              "name": "Peluang Kejadian",
+              "latex": "P(A) = \\frac{n(A)}{n(S)}",
+              "note": "Nilai selalu memenuhi 0 ≤ P(A) ≤ 1.",
+              "variables": "n(A) = banyak hasil yang diinginkan; n(S) = banyak ruang sampel"
+            },
+            {
+              "id": "mat-sta-f4",
+              "name": "Peluang Komplemen",
+              "latex": "P(A') = 1 - P(A)",
+              "note": "Praktis banget untuk soal \"minimal satu\" atau \"bukan berwarna merah\"."
+            }
+          ],
+          "examples": [
+            {
+              "id": "mat-sta-e1",
+              "title": "Mean, Median, dan Modus Data Nilai",
+              "problem": "Diberikan data nilai ulangan: 7, 9, 6, 8, 7, 10, 9, 7. Tentukan mean, median, dan modusnya.",
+              "steps": [
+                {
+                  "explanation": "Urutkan data dari yang terkecil ke terbesar (n = 8).",
+                  "latex": "6, 7, 7, 7, 8, 9, 9, 10"
+                },
+                {
+                  "explanation": "Hitung mean (jumlah semua data dibagi 8).",
+                  "latex": "\\bar{x} = \\frac{6+7+7+7+8+9+9+10}{8} = \\frac{63}{8} = 7{,}875"
+                },
+                {
+                  "explanation": "Karena n = 8 genap, median adalah rata-rata data ke-4 dan ke-5.",
+                  "latex": "\\text{Median} = \\frac{7 + 8}{2} = 7{,}5"
+                },
+                {
+                  "explanation": "Nilai 7 muncul 3 kali (paling sering).",
+                  "latex": "\\text{Modus} = 7"
+                }
+              ],
+              "finalAnswer": "Mean = 7,875; Median = 7,5; Modus = 7"
+            },
+            {
+              "id": "mat-sta-e2",
+              "title": "Peluang Mengambil Bola dari Kantong",
+              "problem": "Dalam sebuah kantong terdapat 4 bola merah, 3 bola biru, dan 5 bola hijau. Jika diambil 1 bola secara acak, berapa peluang terambil bukan bola merah?",
+              "steps": [
+                {
+                  "explanation": "Hitung total semua bola dalam kantong sebagai ruang sampel.",
+                  "latex": "n(S) = 4 + 3 + 5 = 12"
+                },
+                {
+                  "explanation": "Hitung peluang terambil bola merah dulu.",
+                  "latex": "P(\\text{merah}) = \\frac{4}{12} = \\frac{1}{3}"
+                },
+                {
+                  "explanation": "Gunakan aturan komplemen untuk mencari peluang bukan merah.",
+                  "latex": "P(\\text{bukan merah}) = 1 - \\frac{1}{3} = \\frac{2}{3}"
+                }
+              ],
+              "finalAnswer": "2/3"
+            }
+          ],
+          "tips": [
+            "Saat mencari median, jangan langsung ambil angka tengah sebelum mengurutkan data!",
+            "Kalau peluang yang kamu dapat lebih dari 1 atau negatif, pasti ada yang terbalik antara pembilang dan penyebut."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q-mat-1",
+          "subjectId": "matematika",
+          "chapterId": "mat-bilangan",
+          "difficulty": "Mudah",
+          "question": "Tentukan hasil operasi bilangan berikut:",
+          "formulaLatex": "-8 + 6 \\times (-3) \\div 2",
+          "options": [
+            "-3",
+            "-17",
+            "1",
+            "-1"
+          ],
+          "correctIndex": 1,
+          "explanation": "Kerjakan perkalian dan pembagian dulu dari kiri ke kanan: 6 × (−3) = −18, lalu −18 ÷ 2 = −9. Terakhir −8 + (−9) = −17."
+        },
+        {
+          "id": "q-mat-2",
+          "subjectId": "matematika",
+          "chapterId": "mat-bilangan",
+          "difficulty": "Mudah",
+          "question": "Hasil paling sederhana dari penjumlahan pecahan di bawah ini adalah:",
+          "formulaLatex": "\\frac{2}{3} + \\frac{1}{4}",
+          "options": [
+            "3/7",
+            "5/12",
+            "11/12",
+            "3/12"
+          ],
+          "correctIndex": 2,
+          "explanation": "Samakan penyebut menjadi KPK(3, 4) = 12. Didapat 8/12 + 3/12 = 11/12."
+        },
+        {
+          "id": "q-mat-3",
+          "subjectId": "matematika",
+          "chapterId": "mat-bilangan",
+          "difficulty": "Sedang",
+          "question": "Nilai dari bentuk pangkat berikut adalah:",
+          "formulaLatex": "\\frac{2^3 \\times 2^5}{2^4}",
+          "options": [
+            "16",
+            "8",
+            "32",
+            "4"
+          ],
+          "correctIndex": 0,
+          "explanation": "Karena basisnya sama (2), pangkat perkalian dijumlahkan dan pembagian dikurangkan: 2^(3 + 5 − 4) = 2⁴ = 16."
+        },
+        {
+          "id": "q-mat-4",
+          "subjectId": "matematika",
+          "chapterId": "mat-aljabar",
+          "difficulty": "Mudah",
+          "question": "Bentuk sederhana dari ekspresi aljabar berikut adalah:",
+          "formulaLatex": "4(x - 2) - 2(x + 3)",
+          "options": [
+            "2x - 2",
+            "2x + 2",
+            "6x - 14",
+            "2x - 14"
+          ],
+          "correctIndex": 3,
+          "explanation": "Buka kedua kurung: 4x − 8 − 2x − 6. Gabungkan suku sejenis: (4x − 2x) + (−8 − 6) = 2x − 14."
+        },
+        {
+          "id": "q-mat-5",
+          "subjectId": "matematika",
+          "chapterId": "mat-aljabar",
+          "difficulty": "Sedang",
+          "question": "Hasil penjabaran dari kuadrat suku dua berikut adalah:",
+          "formulaLatex": "(x + 5)^2",
+          "options": [
+            "x² + 25",
+            "x² + 10x + 25",
+            "x² + 5x + 25",
+            "x² − 10x + 25"
+          ],
+          "correctIndex": 1,
+          "explanation": "Pakai pola (a + b)² = a² + 2ab + b². Dengan a = x dan b = 5 diperoleh x² + 2(x)(5) + 5² = x² + 10x + 25."
+        },
+        {
+          "id": "q-mat-6",
+          "subjectId": "matematika",
+          "chapterId": "mat-aljabar",
+          "difficulty": "Sedang",
+          "question": "Faktor dari bentuk selisih kuadrat berikut adalah:",
+          "formulaLatex": "x^2 - 9",
+          "options": [
+            "(x + 3)(x − 3)",
+            "(x − 3)²",
+            "(x + 9)(x − 1)",
+            "(x + 3)²"
+          ],
+          "correctIndex": 0,
+          "explanation": "Gunakan sifat selisih kuadrat a² − b² = (a + b)(a − b). Karena 9 = 3², hasilnya (x + 3)(x − 3)."
+        },
+        {
+          "id": "q-mat-7",
+          "subjectId": "matematika",
+          "chapterId": "mat-linear",
+          "difficulty": "Mudah",
+          "question": "Nilai x yang memenuhi persamaan linear berikut adalah:",
+          "formulaLatex": "3x + 4 = 19",
+          "options": [
+            "3",
+            "4",
+            "5",
+            "7"
+          ],
+          "correctIndex": 2,
+          "explanation": "Kurangkan 4 di kedua sisi: 3x = 15. Bagi kedua sisi dengan 3 sehingga x = 5."
+        },
+        {
+          "id": "q-mat-8",
+          "subjectId": "matematika",
+          "chapterId": "mat-linear",
+          "difficulty": "Sedang",
+          "question": "Jika x + y = 8 dan x − y = 2, maka nilai dari 2x + y adalah:",
+          "options": [
+            "11",
+            "13",
+            "15",
+            "10"
+          ],
+          "correctIndex": 1,
+          "explanation": "Jumlahkan kedua persamaan: 2x = 10 sehingga x = 5. Substitusi ke x + y = 8 didapat y = 3. Maka 2x + y = 2(5) + 3 = 13."
+        },
+        {
+          "id": "q-mat-9",
+          "subjectId": "matematika",
+          "chapterId": "mat-linear",
+          "difficulty": "Menantang",
+          "question": "Gradien (kemiringan) garis lurus yang melalui titik (1, 2) dan (4, 8) adalah:",
+          "options": [
+            "1/2",
+            "3",
+            "2",
+            "6"
+          ],
+          "correctIndex": 2,
+          "explanation": "Gunakan rumus gradien m = (y₂ − y₁) / (x₂ − x₁) = (8 − 2) / (4 − 1) = 6 / 3 = 2."
+        },
+        {
+          "id": "q-mat-10",
+          "subjectId": "matematika",
+          "chapterId": "mat-geometri",
+          "difficulty": "Mudah",
+          "question": "Sebuah segitiga memiliki alas 14 cm dan tinggi 10 cm. Luasnya adalah:",
+          "options": [
+            "70 cm²",
+            "140 cm²",
+            "24 cm²",
+            "48 cm²"
+          ],
+          "correctIndex": 0,
+          "explanation": "Luas segitiga L = ½ × alas × tinggi = ½ × 14 × 10 = 70 cm²."
+        },
+        {
+          "id": "q-mat-11",
+          "subjectId": "matematika",
+          "chapterId": "mat-geometri",
+          "difficulty": "Mudah",
+          "question": "Luas lingkaran dengan jari-jari 7 cm (gunakan π = 22/7) adalah:",
+          "options": [
+            "44 cm²",
+            "22 cm²",
+            "308 cm²",
+            "154 cm²"
+          ],
+          "correctIndex": 3,
+          "explanation": "L = πr² = (22/7) × 7 × 7 = 22 × 7 = 154 cm²."
+        },
+        {
+          "id": "q-mat-12",
+          "subjectId": "matematika",
+          "chapterId": "mat-geometri",
+          "difficulty": "Sedang",
+          "question": "Sebuah trapesium punya sisi sejajar 10 cm dan 14 cm serta tinggi 6 cm. Luas trapesium tersebut adalah:",
+          "options": [
+            "144 cm²",
+            "72 cm²",
+            "60 cm²",
+            "84 cm²"
+          ],
+          "correctIndex": 1,
+          "explanation": "L = ½ × (a + b) × t = ½ × (10 + 14) × 6 = ½ × 24 × 6 = 72 cm²."
+        },
+        {
+          "id": "q-mat-13",
+          "subjectId": "matematika",
+          "chapterId": "mat-pythagoras",
+          "difficulty": "Mudah",
+          "question": "Sisi siku-siku sebuah segitiga masing-masing 9 cm dan 12 cm. Panjang sisi miringnya adalah:",
+          "options": [
+            "14 cm",
+            "21 cm",
+            "15 cm",
+            "18 cm"
+          ],
+          "correctIndex": 2,
+          "explanation": "c = √(9² + 12²) = √(81 + 144) = √225 = 15 cm. Ini juga kelipatan 3× dari tripel (3, 4, 5)."
+        },
+        {
+          "id": "q-mat-14",
+          "subjectId": "matematika",
+          "chapterId": "mat-pythagoras",
+          "difficulty": "Sedang",
+          "question": "Nilai dari penjumlahan sudut istimewa berikut adalah:",
+          "formulaLatex": "\\sin 30^\\circ + \\cos 60^\\circ",
+          "options": [
+            "1",
+            "1/2",
+            "√3",
+            "√2"
+          ],
+          "correctIndex": 0,
+          "explanation": "Nilai sin 30° = 1/2 dan cos 60° = 1/2. Jika dijumlahkan: 1/2 + 1/2 = 1."
+        },
+        {
+          "id": "q-mat-15",
+          "subjectId": "matematika",
+          "chapterId": "mat-pythagoras",
+          "difficulty": "Menantang",
+          "question": "Pada segitiga siku-siku, panjang sisi depan sudut θ adalah 5 cm dan sisi miringnya 13 cm. Nilai tan θ adalah:",
+          "options": [
+            "5/13",
+            "12/13",
+            "12/5",
+            "5/12"
+          ],
+          "correctIndex": 3,
+          "explanation": "Cari sisi samping dulu dengan Pythagoras: √(13² − 5²) = √(169 − 25) = √144 = 12 cm. Jadi tan θ = depan / samping = 5/12."
+        },
+        {
+          "id": "q-mat-16",
+          "subjectId": "matematika",
+          "chapterId": "mat-statistika",
+          "difficulty": "Mudah",
+          "question": "Rata-rata (mean) dari data nilai 4, 6, 8, 8, 10, 12 adalah:",
+          "options": [
+            "7,5",
+            "8",
+            "8,5",
+            "9"
+          ],
+          "correctIndex": 1,
+          "explanation": "Jumlah seluruh data = 4 + 6 + 8 + 8 + 10 + 12 = 48. Dibagi banyak data (6): 48 / 6 = 8."
+        },
+        {
+          "id": "q-mat-17",
+          "subjectId": "matematika",
+          "chapterId": "mat-statistika",
+          "difficulty": "Sedang",
+          "question": "Median dari kumpulan data 9, 5, 7, 11, 6 adalah:",
+          "options": [
+            "6",
+            "9",
+            "7",
+            "8"
+          ],
+          "correctIndex": 2,
+          "explanation": "Urutkan dulu dari terkecil ke terbesar: 5, 6, 7, 9, 11. Nilai tepat di tengah (data ke-3) adalah 7."
+        },
+        {
+          "id": "q-mat-18",
+          "subjectId": "matematika",
+          "chapterId": "mat-statistika",
+          "difficulty": "Mudah",
+          "question": "Sebuah dadu bersisi enam dilempar sekali. Peluang munculnya mata dadu bilangan prima adalah:",
+          "options": [
+            "1/2",
+            "1/3",
+            "2/3",
+            "1/6"
+          ],
+          "correctIndex": 0,
+          "explanation": "Mata dadu prima ada 3 yaitu {2, 3, 5}. Ruang sampelnya n(S) = 6. Maka P = 3/6 = 1/2."
+        }
+      ]
+    },
+    {
+      "id": "fisika",
+      "name": "Fisika",
+      "shortName": "Fis",
+      "tagline": "Satuan, gerak, gaya, energi, listrik, dan gelombang",
+      "description": "Pahami cara kerja benda di sekitarmu lewat rumus yang ringkas dan contoh nyata sehari-hari.",
+      "accentHex": "#EA580C",
+      "chapters": [
+        {
+          "id": "fis-besaran",
+          "subjectId": "fisika",
+          "order": 1,
+          "title": "Besaran & Satuan",
+          "level": "SMP",
+          "durationMinutes": 8,
+          "summary": "Bedakan besaran pokok dan turunan, pakai satuan SI, dan hitung massa jenis.",
+          "intro": [
+            "Fisika selalu dimulai dari mengukur. Supaya hasil ukur di Indonesia sama artinya dengan di negara mana pun, ilmuwan sepakat memakai Sistem Internasional (SI).",
+            "Satu kesalahan yang paling sering bikin nilai Fisika turun bukan salah rumus, tapi lupa menyamakan satuan sebelum berhitung (misalnya masih cm padahal rumus minta meter)."
+          ],
+          "keyConcepts": [
+            {
+              "heading": "7 Besaran Pokok SI",
+              "body": "Panjang (meter, m), massa (kilogram, kg), waktu (sekon, s), suhu (kelvin, K), kuat arus (ampere, A), intensitas cahaya (candela, cd), dan jumlah zat (mol)."
+            },
+            {
+              "heading": "Besaran Turunan",
+              "body": "Besaran yang lahir dari gabungan besaran pokok. Contohnya luas (m²), volume (m³), kecepatan (m/s), gaya (kg·m/s² atau N), dan massa jenis (kg/m³)."
+            },
+            {
+              "heading": "Massa Jenis (ρ)",
+              "body": "Menggambarkan seberapa padat suatu benda. Benda yang massa jenisnya lebih kecil dari air (1 g/cm³ atau 1000 kg/m³) bakal mengapung di air."
+            },
+            {
+              "heading": "Notasi Ilmiah",
+              "body": "Dipakai biar nggak capek nulis banyak angka nol: a × 10ⁿ dengan syarat 1 ≤ a < 10. Contoh: 300.000.000 m/s ditulis 3 × 10⁸ m/s."
+            }
+          ],
+          "formulas": [
+            {
+              "id": "fis-bes-f1",
+              "name": "Massa Jenis",
+              "latex": "\\rho = \\frac{m}{V}",
+              "note": "Konversi cepat: 1 g/cm³ = 1000 kg/m³.",
+              "variables": "ρ = massa jenis (kg/m³); m = massa (kg); V = volume (m³)"
+            },
+            {
+              "id": "fis-bes-f2",
+              "name": "Konversi Suhu Utama",
+              "latex": "\\frac{C}{5} = \\frac{R}{4} = \\frac{F - 32}{9} = \\frac{K - 273}{5}",
+              "note": "Di Fisika SI, suhu mutlak memakai Kelvin (K = C + 273).",
+              "variables": "C = Celsius; R = Réaumur; F = Fahrenheit; K = Kelvin"
+            },
+            {
+              "id": "fis-bes-f3",
+              "name": "Konversi Kecepatan",
+              "latex": "1\\text{ m/s} = 3{,}6\\text{ km/jam}",
+              "note": "Dari km/jam ke m/s cukup bagi 3,6. Sebaliknya kali 3,6."
+            }
+          ],
+          "examples": [
+            {
+              "id": "fis-bes-e1",
+              "title": "Menghitung Massa Jenis Balok Logam",
+              "problem": "Sebuah balok logam bermassa 400 g memiliki volume 50 cm³. Berapa massa jenisnya dalam g/cm³ dan kg/m³?",
+              "steps": [
+                {
+                  "explanation": "Gunakan rumus massa jenis dengan satuan g dan cm³ terlebih dahulu.",
+                  "latex": "\\rho = \\frac{m}{V} = \\frac{400\\text{ g}}{50\\text{ cm}^3} = 8\\text{ g/cm}^3"
+                },
+                {
+                  "explanation": "Konversikan ke satuan SI (kg/m³) dengan mengalikan 1000.",
+                  "latex": "8\\text{ g/cm}^3 = 8 \\times 1000 = 8000\\text{ kg/m}^3"
+                }
+              ],
+              "finalAnswer": "8 g/cm³ atau 8.000 kg/m³"
+            },
+            {
+              "id": "fis-bes-e2",
+              "title": "Mengubah Suhu dari Celsius ke Fahrenheit & Kelvin",
+              "problem": "Suhu ruang kelas tercatat 25 °C. Berapa nilainya dalam skala Fahrenheit dan Kelvin?",
+              "steps": [
+                {
+                  "explanation": "Konversi Celsius ke Fahrenheit.",
+                  "latex": "F = \\frac{9}{5}(25) + 32 = 45 + 32 = 77^\\circ\\text{F}"
+                },
+                {
+                  "explanation": "Konversi Celsius ke Kelvin.",
+                  "latex": "K = 25 + 273 = 298\\text{ K}"
+                }
+              ],
+              "finalAnswer": "77 °F dan 298 K"
+            }
+          ],
+          "tips": [
+            "Gunakan fitur Konverter Satuan di tab Alat kalau mau cek cepat konversi panjang, massa, suhu, atau kecepatan.",
+            "Di satuan Kelvin tidak pernah pakai tanda derajat: tulis 298 K, bukan 298 °K."
+          ]
+        },
+        {
+          "id": "fis-gerak",
+          "subjectId": "fisika",
+          "order": 2,
+          "title": "Gerak Lurus",
+          "level": "SMP–SMA",
+          "durationMinutes": 10,
+          "summary": "Bedakan jarak vs perpindahan serta rumus jitu GLB dan GLBB.",
+          "intro": [
+            "Kalau naik motor dengan speedometer tetap 60 km/jam di jalan lurus, itu contoh GLB. Begitu kamu ngegas atau ngerem secara teratur, itu masuk GLBB.",
+            "Trik paling gampang ngerjain soal gerak adalah tulis dulu \"diketahui\": v₀ (kecepatan awal), vₜ (kecepatan akhir), a (percepatan), s (jarak), dan t (waktu)."
+          ],
+          "keyConcepts": [
+            {
+              "heading": "Jarak vs Perpindahan",
+              "body": "Jarak adalah total panjang lintasan yang ditempuh (skalar, selalu bertambah). Perpindahan adalah garis lurus dari titik awal ke titik akhir (vektor, bisa nol kalau balik ke tempat semula)."
+            },
+            {
+              "heading": "Gerak Lurus Beraturan (GLB)",
+              "body": "Kecepatan konstan sehingga percepatan a = 0. Jarak yang ditempuh langsung berbanding lurus dengan waktu."
+            },
+            {
+              "heading": "Gerak Lurus Berubah Beraturan (GLBB)",
+              "body": "Kecepatan berubah dengan percepatan konstan. Kalau benda makin cepat, nilai a positif. Kalau diperlambat atau direm, nilai a negatif."
+            },
+            {
+              "heading": "Gerak Jatuh Bebas",
+              "body": "Contoh nyata GLBB tanpa kecepatan awal (v₀ = 0) dengan percepatan gravitasi a = g ≈ 10 m/s² (atau 9,8 m/s²)."
+            }
+          ],
+          "formulas": [
+            {
+              "id": "fis-ger-f1",
+              "name": "GLB (Kecepatan Tetap)",
+              "latex": "s = v \\cdot t \\qquad v = \\frac{s}{t}",
+              "note": "Hanya dipakai saat kecepatan tidak berubah.",
+              "variables": "s = jarak (m); v = kecepatan (m/s); t = waktu (s)"
+            },
+            {
+              "id": "fis-ger-f2",
+              "name": "Kecepatan Akhir GLBB",
+              "latex": "v_t = v_0 + a \\cdot t",
+              "note": "Pakai tanda minus jika mengalami perlambatan.",
+              "variables": "v₀ = kecepatan awal; vₜ = kecepatan akhir; a = percepatan (m/s²)"
+            },
+            {
+              "id": "fis-ger-f3",
+              "name": "Jarak Tempuh GLBB",
+              "latex": "s = v_0 t + \\frac{1}{2} a t^2",
+              "note": "Cocok saat kecepatan akhir (vₜ) tidak diketahui."
+            },
+            {
+              "id": "fis-ger-f4",
+              "name": "Persamaan GLBB Tanpa Waktu",
+              "latex": "v_t^2 = v_0^2 + 2as",
+              "note": "Sangat praktis untuk soal pengereman sampai berhenti (vₜ = 0)."
+            }
+          ],
+          "examples": [
+            {
+              "id": "fis-ger-e1",
+              "title": "Mobil Mengerem Hingga Berhenti",
+              "problem": "Sebuah mobil melaju 20 m/s lalu direm dengan perlambatan 4 m/s² sampai berhenti. Berapa waktu yang dibutuhkan dan jarak pengeremannya?",
+              "steps": [
+                {
+                  "explanation": "Catat diketahui: v₀ = 20 m/s, vₜ = 0 m/s (berhenti), a = −4 m/s².",
+                  "latex": "v_t = v_0 + at \\implies 0 = 20 - 4t"
+                },
+                {
+                  "explanation": "Hitung waktu sampai berhenti.",
+                  "latex": "4t = 20 \\implies t = 5\\text{ s}"
+                },
+                {
+                  "explanation": "Hitung jarak pengereman pakai s = v₀t + ½at².",
+                  "latex": "s = 20(5) + \\frac{1}{2}(-4)(5^2) = 100 - 50 = 50\\text{ m}"
+                }
+              ],
+              "finalAnswer": "t = 5 sekon dan jarak s = 50 m"
+            },
+            {
+              "id": "fis-ger-e2",
+              "title": "Konversi Satuan pada GLB",
+              "problem": "Sepeda motor bergerak lurus beraturan dengan kelajuan 72 km/jam selama 15 detik. Berapa meter jarak yang ditempuh?",
+              "steps": [
+                {
+                  "explanation": "Ubah 72 km/jam ke m/s dengan membagi 3,6.",
+                  "latex": "v = \\frac{72}{3{,}6} = 20\\text{ m/s}"
+                },
+                {
+                  "explanation": "Gunakan rumus GLB.",
+                  "latex": "s = v \\cdot t = 20 \\times 15 = 300\\text{ m}"
+                }
+              ],
+              "finalAnswer": "300 m"
+            }
+          ],
+          "tips": [
+            "Kalau benda \"berangkat dari keadaan diam\", itu artinya v₀ = 0. Kalau \"sampai berhenti\", itu artinya vₜ = 0.",
+            "Pada grafik kecepatan terhadap waktu (v-t), luas daerah di bawah garis sama dengan jarak tempuh."
+          ]
+        },
+        {
+          "id": "fis-gaya",
+          "subjectId": "fisika",
+          "order": 3,
+          "title": "Gaya & Hukum Newton",
+          "level": "SMP–SMA",
+          "durationMinutes": 9,
+          "summary": "Pahami resultan gaya, ketiga Hukum Newton, gaya berat, dan gaya gesek.",
+          "intro": [
+            "Gaya itu gampangnya dorongan atau tarikan yang bisa bikin benda bergerak, berhenti, berubah arah, atau berubah bentuk. Satuan gaya adalah Newton (N).",
+            "Ketiga Hukum Newton menjelaskan hampir semua gerak harian: kenapa badan terdorong ke depan saat bus mengerem mendadak, sampai kenapa roket bisa meluncur ke atas."
+          ],
+          "keyConcepts": [
+            {
+              "heading": "Hukum I Newton (Kelembaman)",
+              "body": "Jika resultan gaya nol (ΣF = 0), benda diam akan tetap diam dan benda yang sedang bergerak lurus beraturan akan terus melaju dengan kecepatan tetap."
+            },
+            {
+              "heading": "Hukum II Newton",
+              "body": "Percepatan benda berbanding lurus dengan resultan gaya dan berbanding terbalik dengan massanya. Makin berat benda, makin susah dipercepat."
+            },
+            {
+              "heading": "Hukum III Newton (Aksi–Reaksi)",
+              "body": "Setiap gaya aksi menghasilkan gaya reaksi yang sama besar, berlawanan arah, dan bekerja pada dua benda berbeda."
+            },
+            {
+              "heading": "Massa vs Berat",
+              "body": "Massa (kg) itu jumlah materi di benda dan selalu sama di mana pun. Berat (N) adalah tarikan gravitasi pada benda tersebut (w = m·g), sehingga di Bulan beratmu berkurang tapi massamu tetap."
+            }
+          ],
+          "formulas": [
+            {
+              "id": "fis-gay-f1",
+              "name": "Hukum II Newton",
+              "latex": "\\sum F = m \\cdot a",
+              "note": "Satuan Newton: 1 N = 1 kg·m/s².",
+              "variables": "ΣF = resultan gaya (N); m = massa (kg); a = percepatan (m/s²)"
+            },
+            {
+              "id": "fis-gay-f2",
+              "name": "Gaya Berat",
+              "latex": "w = m \\cdot g",
+              "note": "Di soal SMP/SMA biasanya dipakai g = 10 m/s² atau 9,8 m/s².",
+              "variables": "w = berat (N); m = massa (kg); g = percepatan gravitasi (m/s²)"
+            },
+            {
+              "id": "fis-gay-f3",
+              "name": "Resultan Gaya Searah & Berlawanan",
+              "latex": "\\sum F = F_{\\text{kanan}} - F_{\\text{kiri}}",
+              "note": "Gaya searah dijumlahkan, gaya berlawanan arah dikurangkan."
+            }
+          ],
+          "examples": [
+            {
+              "id": "fis-gay-e1",
+              "title": "Resultan Gaya pada Kotak",
+              "problem": "Sebuah kotak bermassa 5 kg ditarik ke kanan dengan gaya 40 N dan ditahan gaya gesek ke kiri sebesar 15 N. Berapa percepatan kotak?",
+              "steps": [
+                {
+                  "explanation": "Hitung resultan gaya karena kedua gaya berlawanan arah.",
+                  "latex": "\\sum F = 40 - 15 = 25\\text{ N (ke kanan)}"
+                },
+                {
+                  "explanation": "Gunakan Hukum II Newton untuk mencari percepatan.",
+                  "latex": "a = \\frac{\\sum F}{m} = \\frac{25}{5} = 5\\text{ m/s}^2"
+                }
+              ],
+              "finalAnswer": "5 m/s² ke kanan"
+            },
+            {
+              "id": "fis-gay-e2",
+              "title": "Berat Benda di Bumi dan Bulan",
+              "problem": "Seorang siswa bermassa 60 kg. Berapa beratnya di Bumi (g = 10 m/s²) dan di Bulan (g = 1,6 m/s²)?",
+              "steps": [
+                {
+                  "explanation": "Hitung berat di Bumi.",
+                  "latex": "w_{\\text{bumi}} = 60 \\times 10 = 600\\text{ N}"
+                },
+                {
+                  "explanation": "Massa tetap 60 kg saat di Bulan, kalikan dengan gravitasi Bulan.",
+                  "latex": "w_{\\text{bulan}} = 60 \\times 1{,}6 = 96\\text{ N}"
+                }
+              ],
+              "finalAnswer": "600 N di Bumi dan 96 N di Bulan"
+            }
+          ],
+          "tips": [
+            "Aksi–reaksi tidak pernah saling meniadakan karena bekerja pada dua benda berbeda (contoh: kaki mendorong lantai, lantai mendorong kaki).",
+            "Biasakan menggambar panah gaya sederhana ke kiri/kanan sebelum menghitung ΣF."
+          ]
+        },
+        {
+          "id": "fis-energi",
+          "subjectId": "fisika",
+          "order": 4,
+          "title": "Energi & Usaha",
+          "level": "SMP–SMA",
+          "durationMinutes": 9,
+          "summary": "Kapan sebuah gaya disebut melakukan usaha, ditambah energi kinetik, potensial, dan daya.",
+          "intro": [
+            "Dalam bahasa Fisika, mendorong tembok sekuat tenaga sampai capek itu usahanya nol kalau temboknya nggak berpindah. Usaha butuh gaya dan perpindahan!",
+            "Energi nggak bisa diciptakan atau dimusnahkan, hanya berubah bentuk. Contoh paling klasik: buah kelapa jatuh dari pohon mengubah energi potensial menjadi energi kinetik."
+          ],
+          "keyConcepts": [
+            {
+              "heading": "Usaha (Work)",
+              "body": "Usaha terjadi saat gaya menyebabkan benda berpindah searah gaya. Satuannya Joule (J), sama dengan satuan energi."
+            },
+            {
+              "heading": "Energi Kinetik & Potensial",
+              "body": "Energi kinetik (EK) dimiliki benda yang bergerak. Energi potensial gravitasi (EP) dimiliki benda karena posisinya berada di suatu ketinggian."
+            },
+            {
+              "heading": "Kekekalan Energi Mekanik",
+              "body": "Kalau gesekan udara diabaikan, jumlah energi potensial dan kinetik (EM = EP + EK) selalu tetap dari titik paling atas sampai menyentuh tanah."
+            },
+            {
+              "heading": "Daya (Power)",
+              "body": "Daya mengukur seberapa cepat usaha dilakukan atau energi dipakai. Satuannya Watt (W), di mana 1 W = 1 Joule per sekon."
+            }
+          ],
+          "formulas": [
+            {
+              "id": "fis-ene-f1",
+              "name": "Usaha",
+              "latex": "W = F \\cdot s",
+              "note": "Jika gaya membentuk sudut θ terhadap arah gerak: W = F·s·cos θ.",
+              "variables": "W = usaha (J); F = gaya (N); s = perpindahan (m)"
+            },
+            {
+              "id": "fis-ene-f2",
+              "name": "Energi Kinetik",
+              "latex": "E_K = \\frac{1}{2} m v^2",
+              "note": "Kalau kecepatan naik 2 kali lipat, energi kinetik naik 4 kali lipat.",
+              "variables": "m = massa (kg); v = kecepatan (m/s)"
+            },
+            {
+              "id": "fis-ene-f3",
+              "name": "Energi Potensial Gravitasi",
+              "latex": "E_P = m \\cdot g \\cdot h",
+              "note": "Bergantung pada ketinggian (h) diukur dari acuan tanah/lantai.",
+              "variables": "m = massa (kg); g = 10 m/s²; h = tinggi (m)"
+            },
+            {
+              "id": "fis-ene-f4",
+              "name": "Daya",
+              "latex": "P = \\frac{W}{t} = \\frac{E}{t}",
+              "note": "1 Watt = 1 J/s; 1 kW = 1000 W.",
+              "variables": "P = daya (W); t = waktu (s)"
+            }
+          ],
+          "examples": [
+            {
+              "id": "fis-ene-e1",
+              "title": "Energi Buah Kelapa Saat Jatuh",
+              "problem": "Buah kelapa bermassa 2 kg jatuh bebas dari ketinggian 5 m (g = 10 m/s²). Berapa energi kinetik dan kecepatannya tepat saat menyentuh tanah?",
+              "steps": [
+                {
+                  "explanation": "Di puncak (h = 5 m), seluruh energi berupa energi potensial.",
+                  "latex": "E_P = mgh = 2 \\times 10 \\times 5 = 100\\text{ J}"
+                },
+                {
+                  "explanation": "Tepat di tanah (h = 0), seluruh EP berubah menjadi EK.",
+                  "latex": "E_K = 100\\text{ J}"
+                },
+                {
+                  "explanation": "Cari kecepatan dari rumus EK.",
+                  "latex": "100 = \\frac{1}{2}(2)v^2 \\implies v^2 = 100 \\implies v = 10\\text{ m/s}"
+                }
+              ],
+              "finalAnswer": "EK = 100 J dan kecepatan v = 10 m/s"
+            },
+            {
+              "id": "fis-ene-e2",
+              "title": "Menghitung Daya Pengangkatan",
+              "problem": "Sebuah katrol mengangkat karung 30 kg setinggi 4 m dalam waktu 6 detik (g = 10 m/s²). Berapa daya yang dihasilkan?",
+              "steps": [
+                {
+                  "explanation": "Gaya minimal untuk mengangkat sama dengan berat karung.",
+                  "latex": "F = w = mg = 30 \\times 10 = 300\\text{ N}"
+                },
+                {
+                  "explanation": "Hitung usaha yang dilakukan.",
+                  "latex": "W = F \\cdot s = 300 \\times 4 = 1200\\text{ J}"
+                },
+                {
+                  "explanation": "Bagi usaha dengan waktu untuk mendapatkan daya.",
+                  "latex": "P = \\frac{1200}{6} = 200\\text{ W}"
+                }
+              ],
+              "finalAnswer": "200 W"
+            }
+          ],
+          "tips": [
+            "Saat menghitung EK = ½mv², kuadratkan dulu kecepatannya sebelum dikalikan massa dan setengah.",
+            "Kalau soal bilang gaya mendorong tapi benda diam (s = 0), jawabannya pasti W = 0 J."
+          ]
+        },
+        {
+          "id": "fis-listrik",
+          "subjectId": "fisika",
+          "order": 5,
+          "title": "Listrik Dasar",
+          "level": "SMP–SMA",
+          "durationMinutes": 10,
+          "summary": "Hukum Ohm, susunan resistor seri–paralel, serta hitungan daya dan biaya listrik.",
+          "intro": [
+            "Bayangkan listrik seperti air di pipa: tegangan (V) itu tekanannya, kuat arus (I) itu derasnya aliran air, dan hambatan (R) itu sempitnya pipa.",
+            "Bab ini kepake banget di kehidupan nyata — termasuk cara ngecek kenapa lampu rumah nyala redup atau menghitung tarif listrik bulanan dari label Watt di alat elektronik."
+          ],
+          "keyConcepts": [
+            {
+              "heading": "Hukum Ohm",
+              "body": "Pada suhu tetap, kuat arus (I) berbanding lurus dengan tegangan (V) dan berbanding terbalik dengan hambatan (R)."
+            },
+            {
+              "heading": "Rangkaian Seri",
+              "body": "Arus yang lewat di setiap komponen sama besar, tapi tegangan terbagi. Hambatan total tinggal dijumlahkan dan nilainya selalu membesar."
+            },
+            {
+              "heading": "Rangkaian Paralel",
+              "body": "Tegangan di setiap cabang sama besar, tapi arus terbagi. Instalasi rumah tangga memakai rangkaian paralel supaya satu lampu mati nggak ikut mematikan lampu lain."
+            },
+            {
+              "heading": "Energi Listrik (kWh)",
+              "body": "PLN menghitung pemakaian listrik dalam kilowatt-jam (kWh). Ubah dulu daya ke kW (bagi 1000) dan waktu ke jam."
+            }
+          ],
+          "formulas": [
+            {
+              "id": "fis-lis-f1",
+              "name": "Hukum Ohm",
+              "latex": "V = I \\cdot R",
+              "note": "Segitiga praktis: I = V/R dan R = V/I.",
+              "variables": "V = tegangan (V); I = kuat arus (A); R = hambatan (Ω)"
+            },
+            {
+              "id": "fis-lis-f2",
+              "name": "Hambatan Seri & Paralel",
+              "latex": "R_s = R_1 + R_2 + \\dots \\qquad \\frac{1}{R_p} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\dots",
+              "note": "Untuk 2 resistor paralel boleh langsung pakai Rₚ = (R₁·R₂) / (R₁ + R₂)."
+            },
+            {
+              "id": "fis-lis-f3",
+              "name": "Daya & Energi Listrik",
+              "latex": "P = V \\cdot I = I^2 R = \\frac{V^2}{R} \\qquad W = P \\cdot t",
+              "note": "Untuk satuan Joule pakai Watt dan sekon; untuk kWh pakai kW dan jam."
+            }
+          ],
+          "examples": [
+            {
+              "id": "fis-lis-e1",
+              "title": "Hambatan Paralel dan Kuat Arus Total",
+              "problem": "Dua resistor 6 Ω dan 3 Ω dirangkai paralel lalu dihubungkan ke baterai 12 V. Hitung hambatan pengganti dan kuat arus totalnya.",
+              "steps": [
+                {
+                  "explanation": "Hitung hambatan paralelnya.",
+                  "latex": "\\frac{1}{R_p} = \\frac{1}{6} + \\frac{1}{3} = \\frac{1 + 2}{6} = \\frac{3}{6} \\implies R_p = 2\\ \\Omega"
+                },
+                {
+                  "explanation": "Gunakan Hukum Ohm untuk arus total.",
+                  "latex": "I = \\frac{V}{R_p} = \\frac{12}{2} = 6\\text{ A}"
+                }
+              ],
+              "finalAnswer": "Rₚ = 2 Ω dan I = 6 A"
+            },
+            {
+              "id": "fis-lis-e2",
+              "title": "Biaya Pemakaian AC atau Setrika",
+              "problem": "Sebuah setrika berdaya 500 W dipakai rata-rata 2 jam setiap hari selama 30 hari. Jika tarif listrik Rp1.500/kWh, berapa biayanya?",
+              "steps": [
+                {
+                  "explanation": "Ubah daya setrika dari Watt ke kilowatt.",
+                  "latex": "P = \\frac{500}{1000} = 0{,}5\\text{ kW}"
+                },
+                {
+                  "explanation": "Hitung total jam pemakaian dalam 30 hari.",
+                  "latex": "t = 2 \\times 30 = 60\\text{ jam}"
+                },
+                {
+                  "explanation": "Hitung energi dalam kWh lalu kalikan tarif.",
+                  "latex": "W = 0{,}5 \\times 60 = 30\\text{ kWh} \\implies \\text{Biaya} = 30 \\times 1500 = \\text{Rp45.000}"
+                }
+              ],
+              "finalAnswer": "Rp45.000"
+            }
+          ],
+          "tips": [
+            "Cek kewajaran hambatan paralel: hasil akhirnya SELALU lebih kecil dari resistor terkecil di cabang.",
+            "Jangan lupa membalik pecahan terakhir saat menghitung 1/Rₚ!"
+          ]
+        },
+        {
+          "id": "fis-gelombang",
+          "subjectId": "fisika",
+          "order": 6,
+          "title": "Gelombang & Bunyi",
+          "level": "SMP–SMA",
+          "durationMinutes": 9,
+          "summary": "Pahami frekuensi, periode, panjang gelombang, dan cara ukur kedalaman laut pakai gema.",
+          "intro": [
+            "Gelombang itu getaran yang merambat membawa energi tanpa ikut memindahkan partikel mediumnya secara permanen. Contoh paling dekat: riak air kolam, suara, dan cahaya.",
+            "Pada bunyi, makin tinggi frekuensinya makin nyaring/tinggi nadanya. Telinga manusia normalnya cuma bisa mendengar frekuensi 20 Hz sampai 20.000 Hz (audiosonik)."
+          ],
+          "keyConcepts": [
+            {
+              "heading": "Periode (T) dan Frekuensi (f)",
+              "body": "Periode adalah waktu untuk 1 getaran penuh (sekon). Frekuensi adalah jumlah getaran dalam 1 detik (Hertz, Hz). Keduanya saling berkebalikan: f = 1/T."
+            },
+            {
+              "heading": "Transversal vs Longitudinal",
+              "body": "Transversal punya arah getar tegak lurus arah rambat (gelombang tali, air, cahaya; 1λ = 1 bukit + 1 lembah). Longitudinal punya arah getar sejajar arah rambat (bunyi; 1λ = 1 rapatan + 1 regangan)."
+            },
+            {
+              "heading": "Rentang Frekuensi Bunyi",
+              "body": "Di bawah 20 Hz disebut infrasonik (didengar gajah), 20–20.000 Hz disebut audiosonik (manusia), di atas 20.000 Hz disebut ultrasonik (kelelawar, lumba-lumba, USG medis)."
+            },
+            {
+              "heading": "Bunyi Pantul (Gema / Sonar)",
+              "body": "Karena gelombang bunyi pergi ke dasar lalu balik lagi ke penerima, jarak tempuh totalnya adalah 2s. Makanya rumus kedalaman atau jarak tebing dibagi 2."
+            }
+          ],
+          "formulas": [
+            {
+              "id": "fis-gel-f1",
+              "name": "Frekuensi & Periode",
+              "latex": "f = \\frac{n}{t} = \\frac{1}{T} \\qquad T = \\frac{t}{n} = \\frac{1}{f}",
+              "note": "Hati-hati jangan tertukar n/t dengan t/n.",
+              "variables": "n = jumlah getaran/gelombang; t = waktu (s); f = Hz; T = s"
+            },
+            {
+              "id": "fis-gel-f2",
+              "name": "Cepat Rambat Gelombang",
+              "latex": "v = \\lambda \\cdot f = \\frac{\\lambda}{T}",
+              "note": "Rumus wajib hafal untuk semua gelombang (air, tali, bunyi, cahaya).",
+              "variables": "v = cepat rambat (m/s); λ = panjang gelombang (m); f = frekuensi (Hz)"
+            },
+            {
+              "id": "fis-gel-f3",
+              "name": "Jarak Pantulan Bunyi (Sonar)",
+              "latex": "s = \\frac{v \\cdot t}{2}",
+              "note": "Dibagi 2 karena t adalah waktu pergi sekaligus pulang.",
+              "variables": "s = jarak tebing/kedalaman laut (m); v = cepat rambat bunyi (m/s)"
+            }
+          ],
+          "examples": [
+            {
+              "id": "fis-gel-e1",
+              "title": "Cepat Rambat Gelombang Tali",
+              "problem": "Pada tali terbentuk 3 gelombang penuh sepanjang 6 meter dengan frekuensi 4 Hz. Berapa panjang gelombang dan cepat rambatnya?",
+              "steps": [
+                {
+                  "explanation": "Cari panjang satu gelombang (λ).",
+                  "latex": "\\lambda = \\frac{6\\text{ m}}{3} = 2\\text{ m}"
+                },
+                {
+                  "explanation": "Kalikan panjang gelombang dengan frekuensi.",
+                  "latex": "v = \\lambda \\cdot f = 2 \\times 4 = 8\\text{ m/s}"
+                }
+              ],
+              "finalAnswer": "λ = 2 m dan v = 8 m/s"
+            },
+            {
+              "id": "fis-gel-e2",
+              "title": "Mengukur Kedalaman Laut dengan Sonar",
+              "problem": "Kapal memancarkan bunyi sonar ke dasar laut dan menerima pantulannya 4 detik kemudian. Jika cepat rambat bunyi di air laut 1.500 m/s, berapa kedalaman laut itu?",
+              "steps": [
+                {
+                  "explanation": "Waktu 4 detik adalah waktu pergi-pulang gelombang bunyi.",
+                  "latex": "s = \\frac{v \\cdot t}{2}"
+                },
+                {
+                  "explanation": "Masukkan data ke rumus.",
+                  "latex": "s = \\frac{1500 \\times 4}{2} = \\frac{6000}{2} = 3000\\text{ m}"
+                }
+              ],
+              "finalAnswer": "3.000 m (atau 3 km)"
+            }
+          ],
+          "tips": [
+            "Cek apakah soal menanyakan gema/pantulan. Jika ada kata \"pantulan diterima setelah ... detik\", jangan lupa dibagi 2.",
+            "Ingat trik mudah: Frekuensi = \"Berapa kali per detik\", jadi \"banyak / waktu\" (n/t)."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q-fis-1",
+          "subjectId": "fisika",
+          "chapterId": "fis-besaran",
+          "difficulty": "Mudah",
+          "question": "Sebuah batu bermassa 300 g memiliki volume 100 cm³. Massa jenis batu dalam satuan SI (kg/m³) adalah:",
+          "options": [
+            "3 kg/m³",
+            "300 kg/m³",
+            "3.000 kg/m³",
+            "30.000 kg/m³"
+          ],
+          "correctIndex": 2,
+          "explanation": "ρ = m/V = 300 g / 100 cm³ = 3 g/cm³. Karena 1 g/cm³ = 1.000 kg/m³, maka hasilnya 3.000 kg/m³."
+        },
+        {
+          "id": "q-fis-2",
+          "subjectId": "fisika",
+          "chapterId": "fis-besaran",
+          "difficulty": "Mudah",
+          "question": "Kelompok besaran yang semuanya termasuk besaran pokok dalam SI adalah:",
+          "options": [
+            "Gaya, massa, waktu",
+            "Waktu, suhu, kuat arus",
+            "Luas, volume, panjang",
+            "Kecepatan, suhu, jumlah zat"
+          ],
+          "correctIndex": 1,
+          "explanation": "Waktu (s), suhu (K), dan kuat arus (A) semuanya termasuk 7 besaran pokok SI. Gaya, luas, volume, dan kecepatan adalah besaran turunan."
+        },
+        {
+          "id": "q-fis-3",
+          "subjectId": "fisika",
+          "chapterId": "fis-besaran",
+          "difficulty": "Sedang",
+          "question": "Suhu air hangat tercatat 40 °C. Jika dinyatakan dalam skala Fahrenheit, nilainya adalah:",
+          "options": [
+            "72 °F",
+            "96 °F",
+            "100 °F",
+            "104 °F"
+          ],
+          "correctIndex": 3,
+          "explanation": "F = (9/5)C + 32 = (9/5)(40) + 32 = 72 + 32 = 104 °F."
+        },
+        {
+          "id": "q-fis-4",
+          "subjectId": "fisika",
+          "chapterId": "fis-gerak",
+          "difficulty": "Mudah",
+          "question": "Kelajuan 54 km/jam jika diubah ke satuan SI (m/s) sama dengan:",
+          "options": [
+            "15 m/s",
+            "18 m/s",
+            "20 m/s",
+            "12 m/s"
+          ],
+          "correctIndex": 0,
+          "explanation": "Dari km/jam ke m/s cukup dibagi 3,6. Jadi 54 ÷ 3,6 = 15 m/s."
+        },
+        {
+          "id": "q-fis-5",
+          "subjectId": "fisika",
+          "chapterId": "fis-gerak",
+          "difficulty": "Sedang",
+          "question": "Sebuah mobil bergerak dari keadaan diam dengan percepatan tetap 3 m/s². Kecepatan mobil setelah 6 detik adalah:",
+          "options": [
+            "9 m/s",
+            "12 m/s",
+            "18 m/s",
+            "24 m/s"
+          ],
+          "correctIndex": 2,
+          "explanation": "v₀ = 0, a = 3 m/s², t = 6 s. Gunakan vₜ = v₀ + a·t = 0 + 3 × 6 = 18 m/s."
+        },
+        {
+          "id": "q-fis-6",
+          "subjectId": "fisika",
+          "chapterId": "fis-gerak",
+          "difficulty": "Menantang",
+          "question": "Motor melaju 10 m/s lalu dipercepat 2 m/s² selama 4 detik. Jarak total yang ditempuh motor selama 4 detik tersebut adalah:",
+          "options": [
+            "48 m",
+            "56 m",
+            "64 m",
+            "40 m"
+          ],
+          "correctIndex": 1,
+          "explanation": "Pakai s = v₀t + ½at² = 10(4) + ½(2)(4²) = 40 + 16 = 56 m."
+        },
+        {
+          "id": "q-fis-7",
+          "subjectId": "fisika",
+          "chapterId": "fis-gaya",
+          "difficulty": "Mudah",
+          "question": "Balok bermassa 4 kg ditarik ke kanan 30 N dan ditahan gaya gesek ke kiri 10 N. Percepatan balok adalah:",
+          "options": [
+            "10 m/s²",
+            "7,5 m/s²",
+            "2,5 m/s²",
+            "5 m/s²"
+          ],
+          "correctIndex": 3,
+          "explanation": "Resultan gaya ΣF = 30 − 10 = 20 N ke kanan. Menurut Hukum II Newton: a = ΣF / m = 20 / 4 = 5 m/s²."
+        },
+        {
+          "id": "q-fis-8",
+          "subjectId": "fisika",
+          "chapterId": "fis-gaya",
+          "difficulty": "Mudah",
+          "question": "Penumpang terdorong ke depan saat bus direm mendadak. Peristiwa ini merupakan contoh dari:",
+          "options": [
+            "Hukum I Newton",
+            "Hukum II Newton",
+            "Hukum III Newton",
+            "Hukum Ohm"
+          ],
+          "correctIndex": 0,
+          "explanation": "Tubuh penumpang cenderung mempertahankan keadaan bergeraknya (kelembaman/inersia), sesuai Hukum I Newton."
+        },
+        {
+          "id": "q-fis-9",
+          "subjectId": "fisika",
+          "chapterId": "fis-gaya",
+          "difficulty": "Sedang",
+          "question": "Jika percepatan gravitasi Bumi 10 m/s², maka berat benda bermassa 12 kg adalah:",
+          "options": [
+            "12 N",
+            "1,2 N",
+            "120 N",
+            "22 N"
+          ],
+          "correctIndex": 2,
+          "explanation": "Gaya berat w = m × g = 12 kg × 10 m/s² = 120 N."
+        },
+        {
+          "id": "q-fis-10",
+          "subjectId": "fisika",
+          "chapterId": "fis-energi",
+          "difficulty": "Mudah",
+          "question": "Seseorang mendorong meja dengan gaya 25 N sehingga berpindah 4 m searah gaya. Usaha yang dilakukan adalah:",
+          "options": [
+            "29 J",
+            "100 J",
+            "6,25 J",
+            "50 J"
+          ],
+          "correctIndex": 1,
+          "explanation": "W = F × s = 25 N × 4 m = 100 J."
+        },
+        {
+          "id": "q-fis-11",
+          "subjectId": "fisika",
+          "chapterId": "fis-energi",
+          "difficulty": "Sedang",
+          "question": "Energi kinetik benda bermassa 2 kg yang bergerak dengan kecepatan 6 m/s adalah:",
+          "options": [
+            "36 J",
+            "12 J",
+            "72 J",
+            "18 J"
+          ],
+          "correctIndex": 0,
+          "explanation": "EK = ½ m v² = ½ × 2 × 6² = 1 × 36 = 36 J."
+        },
+        {
+          "id": "q-fis-12",
+          "subjectId": "fisika",
+          "chapterId": "fis-energi",
+          "difficulty": "Sedang",
+          "question": "Bola bermassa 3 kg berada di atas lemari setinggi 10 m (g = 10 m/s²). Energi potensial gravitasi bola itu adalah:",
+          "options": [
+            "30 J",
+            "100 J",
+            "150 J",
+            "300 J"
+          ],
+          "correctIndex": 3,
+          "explanation": "EP = m × g × h = 3 × 10 × 10 = 300 J."
+        },
+        {
+          "id": "q-fis-13",
+          "subjectId": "fisika",
+          "chapterId": "fis-listrik",
+          "difficulty": "Mudah",
+          "question": "Sebuah hambatan 8 Ω dialiri arus listrik sebesar 1,5 A. Beda potensial (tegangan) pada ujung-ujungnya adalah:",
+          "options": [
+            "5,3 V",
+            "9,5 V",
+            "12 V",
+            "16 V"
+          ],
+          "correctIndex": 2,
+          "explanation": "Menurut Hukum Ohm: V = I × R = 1,5 × 8 = 12 V."
+        },
+        {
+          "id": "q-fis-14",
+          "subjectId": "fisika",
+          "chapterId": "fis-listrik",
+          "difficulty": "Sedang",
+          "question": "Dua resistor masing-masing 4 Ω dirangkai secara paralel. Hambatan penggantinya adalah:",
+          "options": [
+            "8 Ω",
+            "2 Ω",
+            "4 Ω",
+            "1 Ω"
+          ],
+          "correctIndex": 1,
+          "explanation": "1/Rₚ = 1/4 + 1/4 = 2/4, lalu dibalik sehingga Rₚ = 4/2 = 2 Ω."
+        },
+        {
+          "id": "q-fis-15",
+          "subjectId": "fisika",
+          "chapterId": "fis-listrik",
+          "difficulty": "Menantang",
+          "question": "Lampu LED berdaya 20 W dinyalakan selama 5 jam. Energi listrik yang terpakai adalah:",
+          "options": [
+            "0,1 kWh",
+            "1 kWh",
+            "10 kWh",
+            "0,04 kWh"
+          ],
+          "correctIndex": 0,
+          "explanation": "Ubah 20 W menjadi 0,02 kW. Maka W = P × t = 0,02 kW × 5 jam = 0,1 kWh (atau 100 Wh)."
+        },
+        {
+          "id": "q-fis-16",
+          "subjectId": "fisika",
+          "chapterId": "fis-gelombang",
+          "difficulty": "Mudah",
+          "question": "Sebuah bandul bergetar sebanyak 20 kali dalam waktu 4 detik. Frekuensi getaran bandul adalah:",
+          "options": [
+            "0,2 Hz",
+            "4 Hz",
+            "5 Hz",
+            "80 Hz"
+          ],
+          "correctIndex": 2,
+          "explanation": "f = n / t = 20 / 4 = 5 Hz."
+        },
+        {
+          "id": "q-fis-17",
+          "subjectId": "fisika",
+          "chapterId": "fis-gelombang",
+          "difficulty": "Sedang",
+          "question": "Gelombang air memiliki panjang gelombang 0,5 m dan frekuensi 60 Hz. Cepat rambat gelombang tersebut adalah:",
+          "options": [
+            "120 m/s",
+            "60,5 m/s",
+            "15 m/s",
+            "30 m/s"
+          ],
+          "correctIndex": 3,
+          "explanation": "v = λ × f = 0,5 m × 60 Hz = 30 m/s."
+        },
+        {
+          "id": "q-fis-18",
+          "subjectId": "fisika",
+          "chapterId": "fis-gelombang",
+          "difficulty": "Sedang",
+          "question": "Kapal memancarkan sonar ke dasar laut dan menerima pantulannya 2 detik kemudian. Jika cepat rambat bunyi di air 1.500 m/s, kedalaman laut adalah:",
+          "options": [
+            "750 m",
+            "1.500 m",
+            "3.000 m",
+            "2.000 m"
+          ],
+          "correctIndex": 1,
+          "explanation": "s = (v × t) / 2 = (1.500 × 2) / 2 = 1.500 m."
+        }
+      ]
+    },
+    {
+      "id": "kimia",
+      "name": "Kimia",
+      "shortName": "Kim",
+      "tagline": "Materi, atom, asam-basa, reaksi, dan larutan",
+      "description": "Kenali struktur atom, perubahan zat, penyetaraan reaksi, dan hitungan konsentrasi larutan.",
+      "accentHex": "#16A34A",
+      "chapters": [
+        {
+          "id": "kim-materi",
+          "subjectId": "kimia",
+          "order": 1,
+          "title": "Materi & Perubahannya",
+          "level": "SMP",
+          "durationMinutes": 8,
+          "summary": "Bedakan wujud zat, perubahan fisika vs kimia, dan cara memisahkan campuran.",
+          "intro": [
+            "Segala sesuatu yang punya massa dan menempati ruang itu disebut materi — dari udara yang kamu hirup sampai HP yang lagi kamu pegang.",
+            "Di Kimia, kita sering diminta menebak: kalau sesuatu berubah, apakah zat aslinya masih sama (fisika) atau sudah lahir zat baru (kimia)?"
+          ],
+          "keyConcepts": [
+            {
+              "heading": "Tiga Wujud Materi",
+              "body": "Padat punya bentuk dan volume tetap (partikel rapat). Cair punya volume tetap tapi bentuk ikut wadah. Gas punya bentuk dan volume yang berubah mengisi seluruh ruang."
+            },
+            {
+              "heading": "Perubahan Fisika vs Kimia",
+              "body": "Perubahan fisika tidak menghasilkan zat baru dan biasanya mudah dibalik (es mencair, gula larut, kertas dipotong). Perubahan kimia menghasilkan zat baru dengan sifat berbeda (kayu terbakar, besi berkarat, nasi basi)."
+            },
+            {
+              "heading": "Ciri Perubahan Kimia",
+              "body": "Biasanya ditandai minimal satu hal ini: terbentuk gas/gelembung, muncul endapan, terjadi perubahan warna permanen, atau perubahan suhu."
+            },
+            {
+              "heading": "Metode Pemisahan Campuran",
+              "body": "Filtrasi (penyaringan padat–cair), kristalisasi/evaporasi (bikin garam dari air laut), distilasi (memisahkan cairan berdasarkan titik didih), kromatografi (memisahkan zat warna tinta), dan sublimasi (kapur barus)."
+            }
+          ],
+          "formulas": [
+            {
+              "id": "kim-mat-f1",
+              "name": "Perubahan Wujud Menyerap Kalor",
+              "latex": "\\text{Padat} \\xrightarrow{\\text{mencair}} \\text{Cair} \\xrightarrow{\\text{menguap}} \\text{Gas}",
+              "note": "Selain itu, padat langsung ke gas disebut menyublim. Ketiganya menyerap panas."
+            },
+            {
+              "id": "kim-mat-f2",
+              "name": "Perubahan Wujud Melepas Kalor",
+              "latex": "\\text{Gas} \\xrightarrow{\\text{mengembun}} \\text{Cair} \\xrightarrow{\\text{membeku}} \\text{Padat}",
+              "note": "Gas langsung ke padat disebut mengkristal/deposisi."
+            }
+          ],
+          "examples": [
+            {
+              "id": "kim-mat-e1",
+              "title": "Membedakan Perubahan Fisika dan Kimia",
+              "problem": "Dari kejadian berikut, mana yang termasuk perubahan kimia: (1) air mendidih jadi uap, (2) susu berubah menjadi masam, (3) gula dilarutkan dalam teh, (4) petasan meledak?",
+              "steps": [
+                {
+                  "explanation": "Air mendidih dan gula larut tidak membentuk zat baru — air tetap H₂O dan gula tetap manis jika diuapkan.",
+                  "latex": "(1), (3) \\rightarrow \\text{Fisika}"
+                },
+                {
+                  "explanation": "Susu masam membentuk asam laktat baru dan petasan meledak menghasilkan gas, panas, dan abu baru.",
+                  "latex": "(2), (4) \\rightarrow \\text{Kimia}"
+                }
+              ],
+              "finalAnswer": "(2) dan (4) termasuk perubahan kimia"
+            },
+            {
+              "id": "kim-mat-e2",
+              "title": "Memilih Cara Pemisahan yang Tepat",
+              "problem": "Campuran pasir dengan air dan campuran etanol dengan air masing-masing paling tepat dipisahkan dengan metode apa?",
+              "steps": [
+                {
+                  "explanation": "Pasir tidak larut dalam air sehingga bisa disaring dengan kertas saring.",
+                  "latex": "\\text{Pasir + Air} \\rightarrow \\text{Filtrasi}"
+                },
+                {
+                  "explanation": "Etanol (titik didih ~78 °C) dan air (100 °C) sama-sama cair dan larut sempurna, jadi dipisahkan lewat perbedaan titik didih.",
+                  "latex": "\\text{Etanol + Air} \\rightarrow \\text{Distilasi}"
+                }
+              ],
+              "finalAnswer": "Filtrasi untuk pasir–air, distilasi untuk etanol–air"
+            }
+          ],
+          "tips": [
+            "Uji cepat: kalau sifat asalnya hilang dan nggak bisa balik cuma dengan dipanasin/didinginin, hampir pasti itu perubahan kimia.",
+            "Kaca atau lilin meleleh itu fisika, tapi sumbu lilin yang terbakar jadi asap itu kimia."
+          ]
+        },
+        {
+          "id": "kim-atom",
+          "subjectId": "kimia",
+          "order": 2,
+          "title": "Atom & Tabel Periodik",
+          "level": "SMP–SMA",
+          "durationMinutes": 10,
+          "summary": "Hitung proton, neutron, elektron, susunan kulit, dan baca golongan–periode.",
+          "intro": [
+            "Semua materi tersusun dari partikel super kecil bernama atom. Di tengah ada inti atom berisi proton (+) dan neutron (netral), sementara elektron (−) bergerak mengelilinginya di kulit-kulit elektron.",
+            "Tabel periodik bukan cuma buat dihafal mati — letak sebuah unsur langsung ngasih tahu jumlah kulit dan elektron terluarnya!"
+          ],
+          "keyConcepts": [
+            {
+              "heading": "Nomor Atom (Z) & Nomor Massa (A)",
+              "body": "Nomor atom (Z) sama dengan jumlah proton. Pada atom netral, jumlah elektron juga sama dengan Z. Nomor massa (A) adalah jumlah proton ditambah neutron."
+            },
+            {
+              "heading": "Isotop",
+              "body": "Atom-atom dari unsur yang sama (jumlah proton sama) tapi punya jumlah neutron berbeda sehingga nomor massanya beda. Contoh: Karbon-12 dan Karbon-14."
+            },
+            {
+              "heading": "Konfigurasi Kulit (Aturan Bohr)",
+              "body": "Kapasitas maksimum tiap kulit: K = 2, L = 8, M = 18, N = 32 (rumus 2n²). Untuk unsur nomor 1–20, isi kulit secara berurutan dan elektron valensi (terluar) maksimal 8."
+            },
+            {
+              "heading": "Golongan & Periode",
+              "body": "Jumlah kulit elektron menunjukkan nomor PERIODE (baris horizontal). Jumlah elektron valensi menunjukkan nomor GOLONGAN utama A (kolom vertikal)."
+            }
+          ],
+          "formulas": [
+            {
+              "id": "kim-ato-f1",
+              "name": "Notasi Atom",
+              "latex": "{}^{A}_{Z}\\text{X}",
+              "note": "A di atas (lebih besar/sama), Z di bawah.",
+              "variables": "A = nomor massa (p + n); Z = nomor atom (p); X = lambang unsur"
+            },
+            {
+              "id": "kim-ato-f2",
+              "name": "Hitung Partikel Subatomik",
+              "latex": "p = Z \\qquad n = A - Z \\qquad e_{\\text{netral}} = Z",
+              "note": "Kalau menjadi ion: kation (+q) melepas q elektron, anion (−q) menerima q elektron."
+            },
+            {
+              "id": "kim-ato-f3",
+              "name": "Kapasitas Maksimum Kulit",
+              "latex": "e_{\\max} = 2n^2",
+              "note": "n = 1 (K): 2; n = 2 (L): 8; n = 3 (M): 18; n = 4 (N): 32."
+            }
+          ],
+          "examples": [
+            {
+              "id": "kim-ato-e1",
+              "title": "Menentukan Proton, Neutron, Elektron",
+              "problem": "Atom Natrium memiliki notasi berikut. Berapa jumlah proton, neutron, dan elektron pada atom netral Na?",
+              "problemLatex": "{}^{23}_{11}\\text{Na}",
+              "steps": [
+                {
+                  "explanation": "Nomor atom Z = 11 menunjukkan jumlah proton.",
+                  "latex": "p = 11"
+                },
+                {
+                  "explanation": "Karena atom netral, jumlah elektron sama dengan proton.",
+                  "latex": "e = 11"
+                },
+                {
+                  "explanation": "Jumlah neutron adalah selisih nomor massa dengan nomor atom.",
+                  "latex": "n = A - Z = 23 - 11 = 12"
+                }
+              ],
+              "finalAnswer": "11 proton, 12 neutron, dan 11 elektron"
+            },
+            {
+              "id": "kim-ato-e2",
+              "title": "Letak Unsur di Tabel Periodik",
+              "problem": "Unsur Klorin (Cl) memiliki nomor atom 17. Tentukan konfigurasi kulit elektron, golongan, dan periodenya.",
+              "steps": [
+                {
+                  "explanation": "Susun 17 elektron mulai dari kulit K (2), L (8), sisanya masuk kulit M (7).",
+                  "latex": "17\\text{Cl} : 2,\\ 8,\\ 7"
+                },
+                {
+                  "explanation": "Ada 3 kulit terisi (K, L, M), sehingga periode 3.",
+                  "latex": "\\text{Periode} = 3"
+                },
+                {
+                  "explanation": "Elektron valensi (kulit paling luar) adalah 7, sehingga golongan VIIA.",
+                  "latex": "\\text{Golongan} = \\text{VIIA}"
+                }
+              ],
+              "finalAnswer": "Konfigurasi 2, 8, 7 — Golongan VIIA, Periode 3"
+            }
+          ],
+          "tips": [
+            "Ingat trik cepat: Neutron = Atas kurang Bawah (A − Z).",
+            "Coba buka Tabel Periodik Mini di tab Alat untuk langsung melihat konfigurasi kulit 32 unsur umum!"
+          ]
+        },
+        {
+          "id": "kim-unsur",
+          "subjectId": "kimia",
+          "order": 3,
+          "title": "Unsur, Senyawa & Campuran",
+          "level": "SMP",
+          "durationMinutes": 8,
+          "summary": "Bedakan zat tunggal vs campuran, plus cara baca rumus kimia sederhana.",
+          "intro": [
+            "Gampangnya begini: unsur itu satu jenis balok Lego, senyawa itu gabungan beberapa jenis balok yang sudah dikunci rapat lewat reaksi kimia, sedangkan campuran itu balok yang cuma dicampur di satu kotak.",
+            "Di bab ini juga kita rapikan cara membaca indeks dan koefisien dalam rumus kimia biar siap masuk bab penyetaraan reaksi."
+          ],
+          "keyConcepts": [
+            {
+              "heading": "Unsur",
+              "body": "Zat tunggal paling sederhana yang tidak bisa diuraikan lagi secara kimia biasa. Hanya terdiri dari satu jenis atom. Contoh: Oksigen (O₂), Besi (Fe), Emas (Au), Karbon (C)."
+            },
+            {
+              "heading": "Senyawa",
+              "body": "Zat tunggal hasil gabungan dua unsur atau lebih dengan perbandingan tetap melalui reaksi kimia. Sifatnya berbeda dari unsur pembentuknya! Contoh: Natrium (logam reaktif) + Klorin (gas beracun) = Garam dapur (NaCl) yang aman dimakan."
+            },
+            {
+              "heading": "Campuran Homogen & Heterogen",
+              "body": "Homogen (larutan) tercampur merata tanpa terlihat batas (air gula, udara, kuningan). Heterogen masih terlihat batas komponennya (air + minyak, air + kopi bubuk)."
+            },
+            {
+              "heading": "Aturan Lambang Unsur (Berzelius)",
+              "body": "Huruf pertama selalu kapital, huruf kedua (jika ada) selalu kecil. Contoh: Co adalah unsur Kobalt, sedangkan CO adalah senyawa Karbon Monoksida!"
+            }
+          ],
+          "formulas": [
+            {
+              "id": "kim-uns-f1",
+              "name": "Cara Menghitung Atom dalam Rumus",
+              "latex": "2\\,\\text{H}_2\\text{O} \\Rightarrow \\text{4 atom H dan 2 atom O}",
+              "note": "Koefisien (angka besar di depan) mengalikan seluruh indeks (angka kecil di bawah)."
+            },
+            {
+              "id": "kim-uns-f2",
+              "name": "Contoh Senyawa Umum",
+              "latex": "\\text{H}_2\\text{O (air)} \\quad \\text{CO}_2\\text{ (karbon dioksida)} \\quad \\text{NaCl (garam)}",
+              "note": "Perbandingan atom dalam senyawa selalu tetap."
+            }
+          ],
+          "examples": [
+            {
+              "id": "kim-uns-e1",
+              "title": "Menghitung Jumlah Atom dalam Senyawa",
+              "problem": "Berapa jumlah total atom yang menyusun satu molekul asam sulfat berikut?",
+              "problemLatex": "\\text{H}_2\\text{SO}_4",
+              "steps": [
+                {
+                  "explanation": "Uraikan jumlah tiap jenis atom dari angka indeksnya (tanpa angka berarti 1).",
+                  "latex": "\\text{H} = 2,\\quad \\text{S} = 1,\\quad \\text{O} = 4"
+                },
+                {
+                  "explanation": "Jumlahkan seluruh atom.",
+                  "latex": "2 + 1 + 4 = 7\\text{ atom}"
+                }
+              ],
+              "finalAnswer": "7 atom (2 H, 1 S, dan 4 O)"
+            },
+            {
+              "id": "kim-uns-e2",
+              "title": "Mengklasifikasi Contoh Sehari-hari",
+              "problem": "Kelompokkan: (a) tembaga, (b) air laut, (c) gula pasir murni, (d) udara bersih ke dalam unsur, senyawa, atau campuran.",
+              "steps": [
+                {
+                  "explanation": "Tembaga hanya mengandung atom Cu → unsur.",
+                  "latex": "\\text{Tembaga (Cu)} \\rightarrow \\text{Unsur}"
+                },
+                {
+                  "explanation": "Gula pasir murni (sukrosa, C₁₂H₂₂O₁₁) adalah zat tunggal dari gabungan C, H, O → senyawa.",
+                  "latex": "\\text{Gula} \\rightarrow \\text{Senyawa}"
+                },
+                {
+                  "explanation": "Air laut (air + garam + mineral) dan udara bersih (N₂, O₂, Ar, CO₂) terdiri dari banyak zat tercampur merata.",
+                  "latex": "\\text{Air laut \\& udara} \\rightarrow \\text{Campuran homogen}"
+                }
+              ],
+              "finalAnswer": "a: unsur, b: campuran homogen, c: senyawa, d: campuran homogen"
+            }
+          ],
+          "tips": [
+            "Awas bedakan huruf kapital: Co (unsur Kobalt) beda jauh sama CO (senyawa Karbon Monoksida).",
+            "Kuningan (Cu + Zn) dan baja (Fe + C) adalah contoh campuran padat yang disebut paduan logam (aloi)."
+          ]
+        },
+        {
+          "id": "kim-asambasa",
+          "subjectId": "kimia",
+          "order": 4,
+          "title": "Asam, Basa & Garam",
+          "level": "SMP–SMA",
+          "durationMinutes": 9,
+          "summary": "Kenali sifat asam/basa, skala pH 0–14, warna lakmus, dan reaksi netralisasi.",
+          "intro": [
+            "Jeruk terasa masam karena mengandung asam sitrat, sementara sabun terasa licin karena bersifat basa. Saat asam dan basa bertemu dengan takaran pas, keduanya saling menetralkan membentuk garam dan air.",
+            "Untuk mengetahuinya di lab, jangan pernah dicicipi! Kita pakai indikator seperti kertas lakmus atau pH meter."
+          ],
+          "keyConcepts": [
+            {
+              "heading": "Ciri Larutan Asam (pH < 7)",
+              "body": "Menghasilkan ion H⁺ di dalam air, terasa masam, korosif terhadap logam tertentu, dan mengubah lakmus biru menjadi merah."
+            },
+            {
+              "heading": "Ciri Larutan Basa (pH > 7)",
+              "body": "Menghasilkan ion OH⁻ di dalam air, terasa pahit dan licin seperti sabun, bersifat kaustik, dan mengubah lakmus merah menjadi biru."
+            },
+            {
+              "heading": "Larutan Netral (pH = 7)",
+              "body": "Contoh paling terkenal adalah air murni dan larutan garam dapur (NaCl). Tidak mengubah warna kertas lakmus merah maupun biru."
+            },
+            {
+              "heading": "Skala pH Bersifat Logaritmik",
+              "body": "Setiap perubahan 1 angka pH berarti keasaman berubah 10 kali lipat! Jadi larutan pH 3 itu 10 kali lebih asam dari pH 4, dan 100 kali lebih asam dari pH 5."
+            }
+          ],
+          "formulas": [
+            {
+              "id": "kim-ab-f1",
+              "name": "Reaksi Netralisasi",
+              "latex": "\\text{Asam} + \\text{Basa} \\rightarrow \\text{Garam} + \\text{Air}",
+              "note": "Contoh: HCl + NaOH → NaCl + H₂O."
+            },
+            {
+              "id": "kim-ab-f2",
+              "name": "Definisi pH (Dasar SMA)",
+              "latex": "\\text{pH} = -\\log[\\text{H}^+]",
+              "note": "Jika [H⁺] = 10⁻³ M, maka pH = 3.",
+              "variables": "[H⁺] = konsentrasi ion hidrogen (M)"
+            },
+            {
+              "id": "kim-ab-f3",
+              "name": "Hubungan pH dan pOH",
+              "latex": "\\text{pH} + \\text{pOH} = 14",
+              "note": "Berlaku di suhu ruang (25 °C)."
+            }
+          ],
+          "examples": [
+            {
+              "id": "kim-ab-e1",
+              "title": "Menentukan Sifat Larutan dari Kertas Lakmus",
+              "problem": "Larutan A mengubah lakmus merah menjadi biru. Larutan B tidak mengubah warna lakmus merah maupun biru. Larutan C mengubah lakmus biru menjadi merah. Tentukan sifat masing-masing dan perkiraan pH-nya.",
+              "steps": [
+                {
+                  "explanation": "Lakmus jadi BIRU → ingat huruf B untuk Basa.",
+                  "latex": "\\text{A} = \\text{Basa (pH > 7)}"
+                },
+                {
+                  "explanation": "Tidak mengubah kedua lakmus → Netral.",
+                  "latex": "\\text{B} = \\text{Netral (pH = 7)}"
+                },
+                {
+                  "explanation": "Lakmus jadi MERAH → Asam.",
+                  "latex": "\\text{C} = \\text{Asam (pH < 7)}"
+                }
+              ],
+              "finalAnswer": "A basa (pH > 7), B netral (pH = 7), C asam (pH < 7)"
+            },
+            {
+              "id": "kim-ab-e2",
+              "title": "Menghitung pH Asam Kuat Sederhana",
+              "problem": "Berapakah pH dari larutan asam klorida (HCl) dengan konsentrasi 0,01 M?",
+              "steps": [
+                {
+                  "explanation": "HCl adalah asam kuat bervalensi 1, jadi terionisasi sempurna menghasilkan [H⁺] yang sama.",
+                  "latex": "[\\text{H}^+] = 0{,}01\\text{ M} = 10^{-2}\\text{ M}"
+                },
+                {
+                  "explanation": "Masukkan ke rumus pH = −log[H⁺].",
+                  "latex": "\\text{pH} = -\\log(10^{-2}) = 2"
+                }
+              ],
+              "finalAnswer": "pH = 2"
+            }
+          ],
+          "tips": [
+            "Jembatan keledai lakmus: Basa = Biru (merah jadi biru). Asam = merah (biru jadi merah).",
+            "Obat maag (antasida) bekerja dengan prinsip netralisasi: basa lemah menetralkan kelebihan asam lambung (HCl)."
+          ]
+        },
+        {
+          "id": "kim-reaksi",
+          "subjectId": "kimia",
+          "order": 5,
+          "title": "Reaksi Kimia Dasar",
+          "level": "SMP–SMA",
+          "durationMinutes": 10,
+          "summary": "Cara menyetarakan persamaan reaksi, Hukum Lavoisier, serta eksoterm vs endoterm.",
+          "intro": [
+            "Dalam reaksi kimia, atom-atom nggak pernah lenyap atau muncul dari ketiadaan — mereka cuma berpindah pasangan membentuk susunan baru. Itulah inti Hukum Kekekalan Massa Lavoisier.",
+            "Karena itu jumlah tiap atom di sisi kiri (reaktan) wajib sama persis dengan sisi kanan (produk)."
+          ],
+          "keyConcepts": [
+            {
+              "heading": "Reaktan & Produk",
+              "body": "Zat di sisi kiri tanda panah adalah reaktan (pereaksi). Zat di sisi kanan tanda panah adalah produk (hasil reaksi)."
+            },
+            {
+              "heading": "Aturan Menyetarakan Reaksi",
+              "body": "Kamu HANYA boleh mengubah angka koefisien di depan rumus. DILARANG mengubah angka indeks kecil di bawah karena itu bakal mengubah jenis senyawanya."
+            },
+            {
+              "heading": "Hukum Kekekalan Massa (Lavoisier)",
+              "body": "Pada sistem tertutup, total massa zat sebelum reaksi sama persis dengan total massa zat sesudah reaksi."
+            },
+            {
+              "heading": "Eksoterm vs Endoterm",
+              "body": "Reaksi eksoterm melepas panas ke lingkungan (wadah terasa hangat, contoh: pembakaran). Reaksi endoterm menyerap panas dari lingkungan (wadah terasa dingin)."
+            }
+          ],
+          "formulas": [
+            {
+              "id": "kim-rea-f1",
+              "name": "Hukum Lavoisier",
+              "latex": "\\sum m_{\\text{reaktan}} = \\sum m_{\\text{produk}}",
+              "note": "Berlaku ketat di sistem tertutup supaya tidak ada gas yang lolos."
+            },
+            {
+              "id": "kim-rea-f2",
+              "name": "Contoh Persamaan Setara",
+              "latex": "2\\,\\text{H}_2 + \\text{O}_2 \\rightarrow 2\\,\\text{H}_2\\text{O}",
+              "note": "Kiri: 4 atom H dan 2 atom O. Kanan: 4 atom H dan 2 atom O."
+            }
+          ],
+          "examples": [
+            {
+              "id": "kim-rea-e1",
+              "title": "Menyetarakan Reaksi Pembakaran Metana",
+              "problem": "Setarakan persamaan reaksi berikut:",
+              "problemLatex": "\\text{CH}_4 + \\text{O}_2 \\rightarrow \\text{CO}_2 + \\text{H}_2\\text{O}",
+              "steps": [
+                {
+                  "explanation": "Cek atom C dulu: kiri 1, kanan 1 (sudah setara).",
+                  "latex": "\\text{C}: 1 = 1"
+                },
+                {
+                  "explanation": "Setarakan atom H: kiri 4, kanan baru 2, jadi beri koefisien 2 di depan H₂O.",
+                  "latex": "\\text{CH}_4 + \\text{O}_2 \\rightarrow \\text{CO}_2 + 2\\,\\text{H}_2\\text{O}"
+                },
+                {
+                  "explanation": "Hitung atom O di kanan: 2 (dari CO₂) + 2 (dari 2H₂O) = 4. Jadi beri koefisien 2 di depan O₂.",
+                  "latex": "\\text{CH}_4 + 2\\,\\text{O}_2 \\rightarrow \\text{CO}_2 + 2\\,\\text{H}_2\\text{O}"
+                }
+              ],
+              "finalAnswer": "CH₄ + 2 O₂ → CO₂ + 2 H₂O"
+            },
+            {
+              "id": "kim-rea-e2",
+              "title": "Menerapkan Hukum Lavoisier",
+              "problem": "Dalam ruang tertutup, 12 g karbon dibakar habis dengan 32 g oksigen menghasilkan gas karbon dioksida. Berapa massa CO₂ yang terbentuk?",
+              "steps": [
+                {
+                  "explanation": "Total massa sebelum reaksi sama dengan massa sesudah reaksi.",
+                  "latex": "m_{\\text{C}} + m_{\\text{O}_2} = m_{\\text{CO}_2}"
+                },
+                {
+                  "explanation": "Jumlahkan massa kedua reaktan.",
+                  "latex": "m_{\\text{CO}_2} = 12 + 32 = 44\\text{ g}"
+                }
+              ],
+              "finalAnswer": "44 gram CO₂"
+            }
+          ],
+          "tips": [
+            "Urutan penyetaraan paling enak: logam dulu, lalu nonlogam selain H dan O, lanjut H, terakhir baru O.",
+            "Kalau pembakaran dilakukan di wadah terbuka dan gas kabur, massanya terlihat berkurang — padahal gasnya cuma pindah ke udara."
+          ]
+        },
+        {
+          "id": "kim-larutan",
+          "subjectId": "kimia",
+          "order": 6,
+          "title": "Larutan & Konsentrasi",
+          "level": "Dasar SMA",
+          "durationMinutes": 10,
+          "summary": "Hitung kadar persen massa/volume, molaritas (M), dan rumus pengenceran.",
+          "intro": [
+            "Pernah bikin sirup lalu rasanya terlalu manis atau malah hambar? Di Kimia, seberapa pekat sebuah larutan diukur secara pasti dengan namanya konsentrasi.",
+            "Dua satuan yang paling sering dipakai adalah persen kadar (%) untuk produk harian dan molaritas (M) untuk perhitungan di laboratorium."
+          ],
+          "keyConcepts": [
+            {
+              "heading": "Zat Terlarut & Pelarut",
+              "body": "Zat terlarut (solute) biasanya jumlahnya lebih sedikit (misalnya gula atau garam). Pelarut (solvent) jumlahnya lebih banyak (biasanya air). Gabungan keduanya disebut larutan."
+            },
+            {
+              "heading": "Persen Massa (% b/b)",
+              "body": "Perbandingan massa zat terlarut terhadap MASSA TOTAL LARUTAN (ingat: zat terlarut ditambah pelarut!), bukan cuma massa airnya saja."
+            },
+            {
+              "heading": "Molaritas (M)",
+              "body": "Menyatakan banyaknya mol zat terlarut di dalam 1 liter larutan. Mol sendiri bisa dihitung dari massa dibagi massa molar (Mr)."
+            },
+            {
+              "heading": "Prinsip Pengenceran",
+              "body": "Saat kita menambahkan air ke larutan pekat, volumenya bertambah dan konsentrasinya turun, tapi jumlah mol zat terlarutnya tetap sama."
+            }
+          ],
+          "formulas": [
+            {
+              "id": "kim-lar-f1",
+              "name": "Persen Massa",
+              "latex": "\\%\\text{ massa} = \\frac{m_{\\text{terlarut}}}{m_{\\text{larutan}}} \\times 100\\%",
+              "note": "Pastikan m_larutan = m_terlarut + m_pelarut."
+            },
+            {
+              "id": "kim-lar-f2",
+              "name": "Jumlah Mol & Molaritas",
+              "latex": "n = \\frac{m}{M_r} \\qquad M = \\frac{n}{V}",
+              "note": "V wajib dalam satuan liter (1 L = 1000 mL).",
+              "variables": "n = mol; m = massa (g); Mr = massa molar (g/mol); V = volume (L)"
+            },
+            {
+              "id": "kim-lar-f3",
+              "name": "Rumus Pengenceran",
+              "latex": "M_1 \\cdot V_1 = M_2 \\cdot V_2",
+              "note": "Volume tambahan air = V₂ − V₁. Satuan V₁ dan V₂ cukup sama (sama-sama mL atau L)."
+            }
+          ],
+          "examples": [
+            {
+              "id": "kim-lar-e1",
+              "title": "Kadar Persen Massa Larutan Garam",
+              "problem": "20 gram garam dilarutkan dalam 80 gram air. Berapa persen massa garam dalam larutan tersebut?",
+              "steps": [
+                {
+                  "explanation": "Hitung massa total larutan terlebih dahulu.",
+                  "latex": "m_{\\text{larutan}} = 20 + 80 = 100\\text{ g}"
+                },
+                {
+                  "explanation": "Masukkan ke rumus persen massa.",
+                  "latex": "\\%\\text{ massa} = \\frac{20}{100} \\times 100\\% = 20\\%"
+                }
+              ],
+              "finalAnswer": "20%"
+            },
+            {
+              "id": "kim-lar-e2",
+              "title": "Menghitung Molaritas & Pengenceran",
+              "problem": "4 gram NaOH (Mr = 40 g/mol) dilarutkan hingga volumenya 500 mL. Hitung molaritasnya, lalu berapa volume akhir jika ingin diencerkan menjadi 0,1 M?",
+              "steps": [
+                {
+                  "explanation": "Cari mol NaOH dulu.",
+                  "latex": "n = \\frac{m}{M_r} = \\frac{4}{40} = 0{,}1\\text{ mol}"
+                },
+                {
+                  "explanation": "Ubah 500 mL menjadi 0,5 L lalu hitung molaritas.",
+                  "latex": "M_1 = \\frac{0{,}1}{0{,}5} = 0{,}2\\text{ M}"
+                },
+                {
+                  "explanation": "Gunakan rumus pengenceran M₁V₁ = M₂V₂.",
+                  "latex": "0{,}2 \\times 500 = 0{,}1 \\times V_2 \\implies V_2 = 1000\\text{ mL} = 1\\text{ L}"
+                }
+              ],
+              "finalAnswer": "Molaritas awal 0,2 M; volume akhir menjadi 1.000 mL (1 L)"
+            }
+          ],
+          "tips": [
+            "Di persen massa, jebakan nomor satu adalah langsung membagi 20/80 padahal penyebut seharusnya 20 + 80 = 100.",
+            "Pada rumus pengenceran, hati-hati membedakan pertanyaan \"volume akhir (V₂)\" dengan \"volume air yang harus ditambahkan (V₂ − V₁)\"."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q-kim-1",
+          "subjectId": "kimia",
+          "chapterId": "kim-materi",
+          "difficulty": "Mudah",
+          "question": "Peristiwa berikut yang termasuk perubahan kimia adalah:",
+          "options": [
+            "Es batu mencair di gelas",
+            "Kertas dilipat menjadi origami",
+            "Paku besi berkarat di luar ruangan",
+            "Garam dilarutkan ke dalam air"
+          ],
+          "correctIndex": 2,
+          "explanation": "Besi berkarat membentuk zat baru (oksida besi) yang sifatnya berbeda dari besi semula. Pilihan lainnya tidak menghasilkan zat baru."
+        },
+        {
+          "id": "q-kim-2",
+          "subjectId": "kimia",
+          "chapterId": "kim-materi",
+          "difficulty": "Mudah",
+          "question": "Perubahan wujud langsung dari zat padat menjadi gas disebut:",
+          "options": [
+            "Menyublim",
+            "Mengembun",
+            "Mengkristal",
+            "Menguap"
+          ],
+          "correctIndex": 0,
+          "explanation": "Menyublim adalah perubahan padat ke gas (contoh: kapur barus mengecil di lemari)."
+        },
+        {
+          "id": "q-kim-3",
+          "subjectId": "kimia",
+          "chapterId": "kim-materi",
+          "difficulty": "Sedang",
+          "question": "Metode yang paling cocok untuk memisahkan komponen zat warna pada tinta spidol adalah:",
+          "options": [
+            "Filtrasi",
+            "Evaporasi",
+            "Sublimasi",
+            "Kromatografi"
+          ],
+          "correctIndex": 3,
+          "explanation": "Kromatografi memisahkan campuran berdasarkan perbedaan kecepatan rambat atau daya serap komponen warna pada media kertas/kolom."
+        },
+        {
+          "id": "q-kim-4",
+          "subjectId": "kimia",
+          "chapterId": "kim-atom",
+          "difficulty": "Mudah",
+          "question": "Jumlah proton, neutron, dan elektron pada atom Oksigen netral di bawah ini berturut-turut adalah:",
+          "formulaLatex": "{}^{16}_{8}\\text{O}",
+          "options": [
+            "8, 16, 8",
+            "8, 8, 8",
+            "16, 8, 8",
+            "8, 8, 16"
+          ],
+          "correctIndex": 1,
+          "explanation": "Proton = Z = 8, elektron (atom netral) = Z = 8, dan neutron = A − Z = 16 − 8 = 8."
+        },
+        {
+          "id": "q-kim-5",
+          "subjectId": "kimia",
+          "chapterId": "kim-atom",
+          "difficulty": "Sedang",
+          "question": "Unsur Magnesium (Mg) memiliki nomor atom 12. Posisi Mg pada tabel periodik berada di:",
+          "options": [
+            "Golongan IIA, Periode 3",
+            "Golongan IIIA, Periode 2",
+            "Golongan IIA, Periode 2",
+            "Golongan IVA, Periode 3"
+          ],
+          "correctIndex": 0,
+          "explanation": "Konfigurasi elektron Mg (12) = 2, 8, 2. Terdapat 3 kulit (Periode 3) dan 2 elektron valensi (Golongan IIA)."
+        },
+        {
+          "id": "q-kim-6",
+          "subjectId": "kimia",
+          "chapterId": "kim-atom",
+          "difficulty": "Sedang",
+          "question": "Dua atom yang merupakan isotop selalu memiliki:",
+          "options": [
+            "Jumlah neutron sama, proton berbeda",
+            "Nomor massa sama, nomor atom berbeda",
+            "Jumlah proton sama, neutron berbeda",
+            "Jumlah elektron selalu berbeda"
+          ],
+          "correctIndex": 2,
+          "explanation": "Isotop berasal dari unsur yang sama sehingga jumlah protonnya (nomor atom Z) sama, namun jumlah neutronnya berbeda."
+        },
+        {
+          "id": "q-kim-7",
+          "subjectId": "kimia",
+          "chapterId": "kim-unsur",
+          "difficulty": "Mudah",
+          "question": "Manakah pernyataan yang benar mengenai perbedaan penulisan Co dan CO?",
+          "options": [
+            "Keduanya lambang unsur kobalt",
+            "Co adalah unsur kobalt, sedangkan CO adalah senyawa karbon monoksida",
+            "CO adalah unsur, sedangkan Co adalah campuran",
+            "Tidak ada perbedaan arti dalam Kimia"
+          ],
+          "correctIndex": 1,
+          "explanation": "Penulisan lambang unsur diawali huruf kapital lalu diikuti huruf kecil. Co = Kobalt (1 jenis atom), CO = Karbon (C) + Oksigen (O)."
+        },
+        {
+          "id": "q-kim-8",
+          "subjectId": "kimia",
+          "chapterId": "kim-unsur",
+          "difficulty": "Sedang",
+          "question": "Total jumlah seluruh atom yang terdapat pada penulisan rumus berikut adalah:",
+          "formulaLatex": "2\\,\\text{NH}_3",
+          "options": [
+            "4 atom",
+            "5 atom",
+            "6 atom",
+            "8 atom"
+          ],
+          "correctIndex": 3,
+          "explanation": "Dalam 1 molekul NH₃ terdapat 1 atom N + 3 atom H = 4 atom. Karena koefisien di depannya 2, total atomnya = 2 × 4 = 8 atom."
+        },
+        {
+          "id": "q-kim-9",
+          "subjectId": "kimia",
+          "chapterId": "kim-unsur",
+          "difficulty": "Mudah",
+          "question": "Contoh campuran homogen dalam kehidupan sehari-hari adalah:",
+          "options": [
+            "Larutan gula dalam air",
+            "Campuran air dan minyak goreng",
+            "Air sungai yang keruh",
+            "Campuran pasir dan kerikil"
+          ],
+          "correctIndex": 0,
+          "explanation": "Larutan gula tercampur merata tanpa terlihat batas pemisah sehingga disebut campuran homogen."
+        },
+        {
+          "id": "q-kim-10",
+          "subjectId": "kimia",
+          "chapterId": "kim-asambasa",
+          "difficulty": "Mudah",
+          "question": "Jika sepotong kertas lakmus merah dicelupkan ke dalam larutan basa, warnanya akan berubah menjadi:",
+          "options": [
+            "Tetap merah",
+            "Kuning",
+            "Biru",
+            "Tidak berwarna"
+          ],
+          "correctIndex": 2,
+          "explanation": "Larutan basa mengubah lakmus merah menjadi biru (ingat: B untuk Basa = Biru)."
+        },
+        {
+          "id": "q-kim-11",
+          "subjectId": "kimia",
+          "chapterId": "kim-asambasa",
+          "difficulty": "Mudah",
+          "question": "Reaksi netralisasi antara larutan asam dan larutan basa akan menghasilkan:",
+          "options": [
+            "Logam dan oksigen",
+            "Garam dan air",
+            "Gas hidrogen saja",
+            "Basa lebih kuat"
+          ],
+          "correctIndex": 1,
+          "explanation": "Asam + Basa → Garam + Air. Contoh klasiknya HCl + NaOH → NaCl + H₂O."
+        },
+        {
+          "id": "q-kim-12",
+          "subjectId": "kimia",
+          "chapterId": "kim-asambasa",
+          "difficulty": "Menantang",
+          "question": "Nilai pH suatu larutan asam kuat HCl dengan konsentrasi ion [H⁺] = 10⁻³ M adalah:",
+          "options": [
+            "3",
+            "11",
+            "7",
+            "1"
+          ],
+          "correctIndex": 0,
+          "explanation": "pH = −log[H⁺] = −log(10⁻³) = 3."
+        },
+        {
+          "id": "q-kim-13",
+          "subjectId": "kimia",
+          "chapterId": "kim-reaksi",
+          "difficulty": "Sedang",
+          "question": "Koefisien (a, b, c) agar persamaan reaksi pembentukan amonia berikut setara adalah:",
+          "formulaLatex": "a\\,\\text{N}_2 + b\\,\\text{H}_2 \\rightarrow c\\,\\text{NH}_3",
+          "options": [
+            "1, 2, 2",
+            "2, 3, 2",
+            "1, 2, 1",
+            "1, 3, 2"
+          ],
+          "correctIndex": 3,
+          "explanation": "Dengan koefisien 1, 3, 2: N₂ + 3H₂ → 2NH₃. Kiri ada 2 atom N dan 6 atom H; kanan ada 2 atom N dan 6 atom H (setara)."
+        },
+        {
+          "id": "q-kim-14",
+          "subjectId": "kimia",
+          "chapterId": "kim-reaksi",
+          "difficulty": "Mudah",
+          "question": "Dalam wadah tertutup, 8 g gas hidrogen bereaksi habis dengan 64 g gas oksigen membentuk air. Massa air yang terbentuk adalah:",
+          "options": [
+            "56 g",
+            "72 g",
+            "64 g",
+            "80 g"
+          ],
+          "correctIndex": 1,
+          "explanation": "Menurut Hukum Kekekalan Massa Lavoisier: massa produk = jumlah massa reaktan = 8 g + 64 g = 72 g."
+        },
+        {
+          "id": "q-kim-15",
+          "subjectId": "kimia",
+          "chapterId": "kim-reaksi",
+          "difficulty": "Mudah",
+          "question": "Reaksi kimia yang melepaskan kalor ke lingkungan sehingga wadah terasa hangat disebut reaksi:",
+          "options": [
+            "Eksoterm",
+            "Endoterm",
+            "Sublimasi",
+            "Isotop"
+          ],
+          "correctIndex": 0,
+          "explanation": "Eksoterm berarti melepas panas ke luar (lingkungan), sehingga suhu lingkungan naik dan wadah terasa hangat."
+        },
+        {
+          "id": "q-kim-16",
+          "subjectId": "kimia",
+          "chapterId": "kim-larutan",
+          "difficulty": "Sedang",
+          "question": "Sebanyak 15 gram gula dilarutkan dalam 85 gram air. Persen massa gula dalam larutan tersebut adalah:",
+          "options": [
+            "17,6%",
+            "85%",
+            "15%",
+            "20%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Massa total larutan = 15 + 85 = 100 g. Jadi % massa = (15 / 100) × 100% = 15%."
+        },
+        {
+          "id": "q-kim-17",
+          "subjectId": "kimia",
+          "chapterId": "kim-larutan",
+          "difficulty": "Sedang",
+          "question": "Jika 0,5 mol NaCl dilarutkan dalam air hingga volume total 2 liter, molaritas larutan tersebut adalah:",
+          "options": [
+            "1 M",
+            "0,25 M",
+            "2,5 M",
+            "0,5 M"
+          ],
+          "correctIndex": 1,
+          "explanation": "M = n / V = 0,5 mol / 2 L = 0,25 M."
+        },
+        {
+          "id": "q-kim-18",
+          "subjectId": "kimia",
+          "chapterId": "kim-larutan",
+          "difficulty": "Menantang",
+          "question": "Sebanyak 100 mL larutan HCl 2 M diencerkan dengan air sampai volumenya 400 mL. Konsentrasi akhir larutan adalah:",
+          "options": [
+            "1 M",
+            "0,2 M",
+            "0,25 M",
+            "0,5 M"
+          ],
+          "correctIndex": 3,
+          "explanation": "Gunakan rumus pengenceran M₁V₁ = M₂V₂ → 2 × 100 = M₂ × 400 → M₂ = 200 / 400 = 0,5 M."
+        }
+      ]
+    }
+  ],
+  "elements": [
+    {
+      "number": 1,
+      "symbol": "H",
+      "nameId": "Hidrogen",
+      "nameEn": "Hydrogen",
+      "mass": "1,008",
+      "group": "IA",
+      "period": 1,
+      "gridCol": 1,
+      "gridRow": 1,
+      "category": "nonlogam",
+      "phase": "Gas",
+      "shells": "1",
+      "uses": "Bahan bakar roket, pembuatan amonia, dan komponen utama air."
+    },
+    {
+      "number": 2,
+      "symbol": "He",
+      "nameId": "Helium",
+      "nameEn": "Helium",
+      "mass": "4,003",
+      "group": "VIIIA",
+      "period": 1,
+      "gridCol": 18,
+      "gridRow": 1,
+      "category": "gas-mulia",
+      "phase": "Gas",
+      "shells": "2",
+      "uses": "Gas pengisi balon udara aman dan pendingin mesin MRI."
+    },
+    {
+      "number": 3,
+      "symbol": "Li",
+      "nameId": "Litium",
+      "nameEn": "Lithium",
+      "mass": "6,941",
+      "group": "IA",
+      "period": 2,
+      "gridCol": 1,
+      "gridRow": 2,
+      "category": "alkali",
+      "phase": "Padat",
+      "shells": "2, 1",
+      "uses": "Baterai isi ulang HP, laptop, dan mobil listrik."
+    },
+    {
+      "number": 4,
+      "symbol": "Be",
+      "nameId": "Berilium",
+      "nameEn": "Beryllium",
+      "mass": "9,012",
+      "group": "IIA",
+      "period": 2,
+      "gridCol": 2,
+      "gridRow": 2,
+      "category": "alkali-tanah",
+      "phase": "Padat",
+      "shells": "2, 2",
+      "uses": "Campuran logam ringan untuk pesawat dan satelit."
+    },
+    {
+      "number": 5,
+      "symbol": "B",
+      "nameId": "Boron",
+      "nameEn": "Boron",
+      "mass": "10,81",
+      "group": "IIIA",
+      "period": 2,
+      "gridCol": 13,
+      "gridRow": 2,
+      "category": "metaloid",
+      "phase": "Padat",
+      "shells": "2, 3",
+      "uses": "Kaca tahan panas (borosilikat) dan bahan semikonduktor."
+    },
+    {
+      "number": 6,
+      "symbol": "C",
+      "nameId": "Karbon",
+      "nameEn": "Carbon",
+      "mass": "12,01",
+      "group": "IVA",
+      "period": 2,
+      "gridCol": 14,
+      "gridRow": 2,
+      "category": "nonlogam",
+      "phase": "Padat",
+      "shells": "2, 4",
+      "uses": "Intan, grafit pensil, bahan bakar, dan dasar senyawa organik."
+    },
+    {
+      "number": 7,
+      "symbol": "N",
+      "nameId": "Nitrogen",
+      "nameEn": "Nitrogen",
+      "mass": "14,01",
+      "group": "VA",
+      "period": 2,
+      "gridCol": 15,
+      "gridRow": 2,
+      "category": "nonlogam",
+      "phase": "Gas",
+      "shells": "2, 5",
+      "uses": "Membentuk 78% udara, bahan baku pupuk urea dan pengawet kemasan."
+    },
+    {
+      "number": 8,
+      "symbol": "O",
+      "nameId": "Oksigen",
+      "nameEn": "Oxygen",
+      "mass": "16,00",
+      "group": "VIA",
+      "period": 2,
+      "gridCol": 16,
+      "gridRow": 2,
+      "category": "nonlogam",
+      "phase": "Gas",
+      "shells": "2, 6",
+      "uses": "Dibutuhkan untuk pernapasan dan proses pembakaran."
+    },
+    {
+      "number": 9,
+      "symbol": "F",
+      "nameId": "Fluorin",
+      "nameEn": "Fluorine",
+      "mass": "19,00",
+      "group": "VIIA",
+      "period": 2,
+      "gridCol": 17,
+      "gridRow": 2,
+      "category": "halogen",
+      "phase": "Gas",
+      "shells": "2, 7",
+      "uses": "Senyawa fluorida pada pasta gigi dan lapisan anti lengket."
+    },
+    {
+      "number": 10,
+      "symbol": "Ne",
+      "nameId": "Neon",
+      "nameEn": "Neon",
+      "mass": "20,18",
+      "group": "VIIIA",
+      "period": 2,
+      "gridCol": 18,
+      "gridRow": 2,
+      "category": "gas-mulia",
+      "phase": "Gas",
+      "shells": "2, 8",
+      "uses": "Lampu reklame neon berwarna merah-oranye terang."
+    },
+    {
+      "number": 11,
+      "symbol": "Na",
+      "nameId": "Natrium",
+      "nameEn": "Sodium",
+      "mass": "22,99",
+      "group": "IA",
+      "period": 3,
+      "gridCol": 1,
+      "gridRow": 3,
+      "category": "alkali",
+      "phase": "Padat",
+      "shells": "2, 8, 1",
+      "uses": "Salah satu pembentuk garam dapur (NaCl) dan lampu jalan."
+    },
+    {
+      "number": 12,
+      "symbol": "Mg",
+      "nameId": "Magnesium",
+      "nameEn": "Magnesium",
+      "mass": "24,31",
+      "group": "IIA",
+      "period": 3,
+      "gridCol": 2,
+      "gridRow": 3,
+      "category": "alkali-tanah",
+      "phase": "Padat",
+      "shells": "2, 8, 2",
+      "uses": "Logam ringan untuk bodi kamera dan inti klorofil tumbuhan."
+    },
+    {
+      "number": 13,
+      "symbol": "Al",
+      "nameId": "Aluminium",
+      "nameEn": "Aluminium",
+      "mass": "26,98",
+      "group": "IIIA",
+      "period": 3,
+      "gridCol": 13,
+      "gridRow": 3,
+      "category": "logam-pascatransisi",
+      "phase": "Padat",
+      "shells": "2, 8, 3",
+      "uses": "Kaleng minuman, rangka pesawat, peralatan dapur, dan kabel."
+    },
+    {
+      "number": 14,
+      "symbol": "Si",
+      "nameId": "Silikon",
+      "nameEn": "Silicon",
+      "mass": "28,09",
+      "group": "IVA",
+      "period": 3,
+      "gridCol": 14,
+      "gridRow": 3,
+      "category": "metaloid",
+      "phase": "Padat",
+      "shells": "2, 8, 4",
+      "uses": "Chip prosesor komputer, panel surya, dan bahan kaca."
+    },
+    {
+      "number": 15,
+      "symbol": "P",
+      "nameId": "Fosfor",
+      "nameEn": "Phosphorus",
+      "mass": "30,97",
+      "group": "VA",
+      "period": 3,
+      "gridCol": 15,
+      "gridRow": 3,
+      "category": "nonlogam",
+      "phase": "Padat",
+      "shells": "2, 8, 5",
+      "uses": "Pupuk tanaman, kepala korek api, serta penyusun DNA & tulang."
+    },
+    {
+      "number": 16,
+      "symbol": "S",
+      "nameId": "Belerang",
+      "nameEn": "Sulfur",
+      "mass": "32,06",
+      "group": "VIA",
+      "period": 3,
+      "gridCol": 16,
+      "gridRow": 3,
+      "category": "nonlogam",
+      "phase": "Padat",
+      "shells": "2, 8, 6",
+      "uses": "Pembuatan asam sulfat (aki), vulkanisasi karet, dan salep kulit."
+    },
+    {
+      "number": 17,
+      "symbol": "Cl",
+      "nameId": "Klorin",
+      "nameEn": "Chlorine",
+      "mass": "35,45",
+      "group": "VIIA",
+      "period": 3,
+      "gridCol": 17,
+      "gridRow": 3,
+      "category": "halogen",
+      "phase": "Gas",
+      "shells": "2, 8, 7",
+      "uses": "Disinfektan kolam renang, pemutih, dan garam dapur (NaCl)."
+    },
+    {
+      "number": 18,
+      "symbol": "Ar",
+      "nameId": "Argon",
+      "nameEn": "Argon",
+      "mass": "39,95",
+      "group": "VIIIA",
+      "period": 3,
+      "gridCol": 18,
+      "gridRow": 3,
+      "category": "gas-mulia",
+      "phase": "Gas",
+      "shells": "2, 8, 8",
+      "uses": "Gas pelindung saat pengelasan dan pengisi bohlam lampu."
+    },
+    {
+      "number": 19,
+      "symbol": "K",
+      "nameId": "Kalium",
+      "nameEn": "Potassium",
+      "mass": "39,10",
+      "group": "IA",
+      "period": 4,
+      "gridCol": 1,
+      "gridRow": 4,
+      "category": "alkali",
+      "phase": "Padat",
+      "shells": "2, 8, 8, 1",
+      "uses": "Pupuk NPK dan penting untuk fungsi saraf serta otot tubuh."
+    },
+    {
+      "number": 20,
+      "symbol": "Ca",
+      "nameId": "Kalsium",
+      "nameEn": "Calcium",
+      "mass": "40,08",
+      "group": "IIA",
+      "period": 4,
+      "gridCol": 2,
+      "gridRow": 4,
+      "category": "alkali-tanah",
+      "phase": "Padat",
+      "shells": "2, 8, 8, 2",
+      "uses": "Pembentuk tulang & gigi, kapur tulis, dan bahan semen."
+    },
+    {
+      "number": 26,
+      "symbol": "Fe",
+      "nameId": "Besi",
+      "nameEn": "Iron",
+      "mass": "55,85",
+      "group": "VIIIB",
+      "period": 4,
+      "gridCol": 8,
+      "gridRow": 4,
+      "category": "logam-transisi",
+      "phase": "Padat",
+      "shells": "2, 8, 14, 2",
+      "uses": "Konstruksi baja, jembatan, kendaraan, dan hemoglobin darah."
+    },
+    {
+      "number": 28,
+      "symbol": "Ni",
+      "nameId": "Nikel",
+      "nameEn": "Nickel",
+      "mass": "58,69",
+      "group": "VIIIB",
+      "period": 4,
+      "gridCol": 10,
+      "gridRow": 4,
+      "category": "logam-transisi",
+      "phase": "Padat",
+      "shells": "2, 8, 16, 2",
+      "uses": "Baja tahan karat (stainless steel), koin, dan baterai EV."
+    },
+    {
+      "number": 29,
+      "symbol": "Cu",
+      "nameId": "Tembaga",
+      "nameEn": "Copper",
+      "mass": "63,55",
+      "group": "IB",
+      "period": 4,
+      "gridCol": 11,
+      "gridRow": 4,
+      "category": "logam-transisi",
+      "phase": "Padat",
+      "shells": "2, 8, 18, 1",
+      "uses": "Kabel listrik karena daya hantarnya sangat baik."
+    },
+    {
+      "number": 30,
+      "symbol": "Zn",
+      "nameId": "Seng",
+      "nameEn": "Zinc",
+      "mass": "65,38",
+      "group": "IIB",
+      "period": 4,
+      "gridCol": 12,
+      "gridRow": 4,
+      "category": "logam-transisi",
+      "phase": "Padat",
+      "shells": "2, 8, 18, 2",
+      "uses": "Pelapis atap anti karat (galvanis) dan campuran kuningan."
+    },
+    {
+      "number": 35,
+      "symbol": "Br",
+      "nameId": "Bromin",
+      "nameEn": "Bromine",
+      "mass": "79,90",
+      "group": "VIIA",
+      "period": 4,
+      "gridCol": 17,
+      "gridRow": 4,
+      "category": "halogen",
+      "phase": "Cair",
+      "shells": "2, 8, 18, 7",
+      "uses": "Satu-satunya nonlogam cair di suhu ruang; bahan tahan api."
+    },
+    {
+      "number": 47,
+      "symbol": "Ag",
+      "nameId": "Perak",
+      "nameEn": "Silver",
+      "mass": "107,9",
+      "group": "IB",
+      "period": 5,
+      "gridCol": 11,
+      "gridRow": 5,
+      "category": "logam-transisi",
+      "phase": "Padat",
+      "shells": "2, 8, 18, 18, 1",
+      "uses": "Perhiasan, cermin, dan konduktor listrik terbaik."
+    },
+    {
+      "number": 50,
+      "symbol": "Sn",
+      "nameId": "Timah",
+      "nameEn": "Tin",
+      "mass": "118,7",
+      "group": "IVA",
+      "period": 5,
+      "gridCol": 14,
+      "gridRow": 5,
+      "category": "logam-pascatransisi",
+      "phase": "Padat",
+      "shells": "2, 8, 18, 18, 4",
+      "uses": "Bahan solder elektronik dan pelapis kaleng makanan."
+    },
+    {
+      "number": 53,
+      "symbol": "I",
+      "nameId": "Iodin",
+      "nameEn": "Iodine",
+      "mass": "126,9",
+      "group": "VIIA",
+      "period": 5,
+      "gridCol": 17,
+      "gridRow": 5,
+      "category": "halogen",
+      "phase": "Padat",
+      "shells": "2, 8, 18, 18, 7",
+      "uses": "Antiseptik luka, garam beryodium, dan uji amilum."
+    },
+    {
+      "number": 56,
+      "symbol": "Ba",
+      "nameId": "Barium",
+      "nameEn": "Barium",
+      "mass": "137,3",
+      "group": "IIA",
+      "period": 6,
+      "gridCol": 2,
+      "gridRow": 6,
+      "category": "alkali-tanah",
+      "phase": "Padat",
+      "shells": "2, 8, 18, 18, 8, 2",
+      "uses": "Pemberi warna hijau kembang api dan pencitraan medis."
+    },
+    {
+      "number": 79,
+      "symbol": "Au",
+      "nameId": "Emas",
+      "nameEn": "Gold",
+      "mass": "197,0",
+      "group": "IB",
+      "period": 6,
+      "gridCol": 11,
+      "gridRow": 6,
+      "category": "logam-transisi",
+      "phase": "Padat",
+      "shells": "2, 8, 18, 32, 18, 1",
+      "uses": "Perhiasan, konektor elektronik anti korosi, dan investasi."
+    },
+    {
+      "number": 80,
+      "symbol": "Hg",
+      "nameId": "Raksa",
+      "nameEn": "Mercury",
+      "mass": "200,6",
+      "group": "IIB",
+      "period": 6,
+      "gridCol": 12,
+      "gridRow": 6,
+      "category": "logam-transisi",
+      "phase": "Cair",
+      "shells": "2, 8, 18, 32, 18, 2",
+      "uses": "Satu-satunya logam cair di suhu ruang; dulu di termometer lama."
+    },
+    {
+      "number": 82,
+      "symbol": "Pb",
+      "nameId": "Timbal",
+      "nameEn": "Lead",
+      "mass": "207,2",
+      "group": "IVA",
+      "period": 6,
+      "gridCol": 14,
+      "gridRow": 6,
+      "category": "logam-pascatransisi",
+      "phase": "Padat",
+      "shells": "2, 8, 18, 32, 18, 4",
+      "uses": "Pelat aki kendaraan dan pelindung radiasi sinar-X."
+    }
+  ]
+}
