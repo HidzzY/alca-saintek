@@ -116,10 +116,10 @@ export function UnitConverter() {
             key={c.id}
             type="button"
             onClick={() => handleChangeCategory(c.id)}
-            className={`min-h-[40px] px-4 rounded-xl text-sm font-medium border transition-colors ${
+            className={`min-h-[44px] px-4 rounded-2xl border-2 font-display text-sm font-extrabold ${
               c.id === catId
-                ? 'bg-orange-600 text-white border-transparent dark:bg-orange-500'
-                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                ? 'bg-[#EA580C] text-white border-[#C2410C] chunky-btn lip-orange'
+                : 'chunky-surface-btn'
             }`}
           >
             {c.name}
@@ -127,10 +127,10 @@ export function UnitConverter() {
         ))}
       </div>
 
-      <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 space-y-5">
+      <div className="chunky-card p-4 sm:p-6 space-y-5">
         <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-3 items-end">
-          <div className="space-y-1.5">
-            <label htmlFor="conv-input" className="text-xs font-medium text-slate-500 dark:text-slate-400">
+          <div className="space-y-2">
+            <label htmlFor="conv-input" className="text-xs font-extrabold text-slate-500 dark:text-slate-400">
               Nilai awal
             </label>
             <input
@@ -139,13 +139,13 @@ export function UnitConverter() {
               inputMode="decimal"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
-              className="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono text-base font-semibold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-orange-500"
+              className="w-full min-h-[50px] px-4 rounded-2xl border-2 border-slate-200 dark:border-[#2C424E] bg-slate-50 dark:bg-[#131F24] font-mono text-lg font-bold text-slate-900 dark:text-slate-100 focus:outline-none focus:border-orange-500"
             />
             <select
               value={fromDef.id}
               onChange={(e) => setFromUnit(e.target.value)}
               aria-label="Satuan asal"
-              className="w-full min-h-[42px] px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-800 dark:text-slate-200 focus:outline-none"
+              className="w-full min-h-[46px] px-3 rounded-2xl border-2 border-slate-200 dark:border-[#2C424E] bg-white dark:bg-[#131F24] text-sm font-bold text-slate-800 dark:text-slate-200 focus:outline-none"
             >
               {category.units.map((u) => (
                 <option key={u.id} value={u.id}>
@@ -159,23 +159,23 @@ export function UnitConverter() {
             type="button"
             onClick={handleSwap}
             aria-label="Tukar satuan"
-            className="min-h-[44px] min-w-[44px] mx-auto md:mb-11 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 transition-colors"
+            className="min-h-[46px] min-w-[46px] mx-auto md:mb-[54px] rounded-2xl bg-orange-100 text-orange-700 border-2 border-orange-300 dark:bg-orange-500/20 dark:text-orange-300 dark:border-orange-500/50 flex items-center justify-center chunky-btn shadow-[0_3px_0_#fdba74] dark:shadow-[0_3px_0_#7c2d12]"
           >
-            <ArrowLeftRight className="w-4 h-4" />
+            <ArrowLeftRight className="w-5 h-5" strokeWidth={2.5} />
           </button>
 
-          <div className="space-y-1.5">
-            <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
+          <div className="space-y-2">
+            <div className="text-xs font-extrabold text-slate-500 dark:text-slate-400">
               Hasil konversi
             </div>
-            <div className="w-full min-h-[46px] px-3.5 rounded-xl border border-orange-200 dark:border-orange-800/70 bg-orange-50 dark:bg-orange-950/40 font-mono text-base font-bold tabular-nums text-orange-900 dark:text-orange-200 flex items-center overflow-x-auto">
+            <div className="w-full min-h-[50px] px-4 rounded-2xl border-2 border-orange-300 dark:border-orange-500/50 bg-orange-50 dark:bg-orange-950/40 font-mono text-lg font-bold tabular-nums text-orange-900 dark:text-orange-200 flex items-center overflow-x-auto">
               {isValid ? `${formatConverted(resultValue)} ${toDef.symbol}` : '—'}
             </div>
             <select
               value={toDef.id}
               onChange={(e) => setToUnit(e.target.value)}
               aria-label="Satuan tujuan"
-              className="w-full min-h-[42px] px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-800 dark:text-slate-200 focus:outline-none"
+              className="w-full min-h-[46px] px-3 rounded-2xl border-2 border-slate-200 dark:border-[#2C424E] bg-white dark:bg-[#131F24] text-sm font-bold text-slate-800 dark:text-slate-200 focus:outline-none"
             >
               {category.units.map((u) => (
                 <option key={u.id} value={u.id}>
@@ -186,20 +186,19 @@ export function UnitConverter() {
           </div>
         </div>
 
-        {/* All equivalents table */}
         {isValid && (
-          <div className="pt-4 border-t border-slate-100 dark:border-slate-800">
-            <h3 className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2.5">
+          <div className="pt-4 border-t-2 border-slate-100 dark:border-[#253842]">
+            <h3 className="text-xs font-extrabold text-slate-500 dark:text-slate-400 mb-3">
               Nilai setara di semua satuan {category.name.toLowerCase()}
             </h3>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
               {allEquivalents.map((eq) => (
                 <div
                   key={eq.id}
-                  className="rounded-xl border border-slate-200 dark:border-slate-800 px-3 py-2.5"
+                  className="rounded-2xl bg-slate-50 dark:bg-[#131F24] border-2 border-slate-200 dark:border-[#2C424E] px-3.5 py-2.5"
                 >
-                  <div className="text-xs text-slate-500 dark:text-slate-400">{eq.label}</div>
-                  <div className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-slate-900 dark:text-slate-100 truncate">
+                  <div className="text-xs font-bold text-slate-500 dark:text-slate-400">{eq.label}</div>
+                  <div className="mt-0.5 font-mono text-sm font-bold tabular-nums text-slate-900 dark:text-slate-100 truncate">
                     {formatConverted(eq.value)} {eq.symbol}
                   </div>
                 </div>

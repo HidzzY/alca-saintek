@@ -1,7 +1,8 @@
 import { ArrowRight, BookOpen, FlaskConical, Search, Sigma, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { SUBJECT_STYLES } from '../data';
 import { useContent } from '../context/ContentContext';
+import { SUBJECT_STYLES } from '../data';
+import { AtomMascot } from './AtomMascot';
 import { MathFormula } from './MathFormula';
 import { SubjectIcon } from './SubjectIcon';
 
@@ -97,24 +98,24 @@ export function GlobalSearchModal({
       onClick={onClose}
     >
       <div
-        className="w-full h-full sm:h-auto sm:max-h-[80vh] sm:max-w-xl sm:rounded-2xl bg-white dark:bg-slate-900 border-b sm:border border-slate-200 dark:border-slate-800 flex flex-col shadow-xl overflow-hidden"
+        className="w-full h-full sm:h-auto sm:max-h-[80vh] sm:max-w-xl sm:rounded-[24px] bg-white dark:bg-[#1B2B33] border-b-2 sm:border-2 border-slate-200 dark:border-[#2C424E] flex flex-col shadow-[0_8px_0_rgba(15,23,42,0.2)] overflow-hidden animate-page-enter"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-2 px-4 py-3 border-b border-slate-200 dark:border-slate-800">
-          <Search className="w-5 h-5 text-slate-400 shrink-0" aria-hidden="true" />
+        <div className="flex items-center gap-2 px-4 py-3 border-b-2 border-slate-100 dark:border-[#253842]">
+          <Search className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0" strokeWidth={2.5} aria-hidden="true" />
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Cari bab, konsep, rumus, atau unsur..."
-            className="w-full bg-transparent text-sm sm:text-base text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none min-h-[36px]"
+            className="w-full bg-transparent text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none min-h-[38px]"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
-              className="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 px-2 py-1"
+              className="text-xs font-extrabold text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 px-2 py-1"
             >
               Hapus
             </button>
@@ -122,33 +123,52 @@ export function GlobalSearchModal({
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 transition-colors shrink-0"
+            className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl border-2 border-slate-200 dark:border-[#2C424E] text-slate-500 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-[#22353f] chunky-press shrink-0"
             aria-label="Tutup pencarian"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" strokeWidth={2.5} />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-5">
+        <div className="flex-1 overflow-y-auto p-3.5 sm:p-4 space-y-5">
           {!q && (
-            <p className="text-xs text-slate-500 dark:text-slate-400 px-1">
-              Mulai ketik kata kunci seperti <button type="button" onClick={() => setQuery('pythagoras')} className="underline hover:text-slate-900 dark:hover:text-white">pythagoras</button>, <button type="button" onClick={() => setQuery('ohm')} className="underline hover:text-slate-900 dark:hover:text-white">ohm</button>, <button type="button" onClick={() => setQuery('molaritas')} className="underline hover:text-slate-900 dark:hover:text-white">molaritas</button>, atau <button type="button" onClick={() => setQuery('natrium')} className="underline hover:text-slate-900 dark:hover:text-white">natrium</button>.
+            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 px-1">
+              Coba ketik{' '}
+              <button type="button" onClick={() => setQuery('pythagoras')} className="underline font-extrabold text-blue-600 dark:text-blue-400">
+                pythagoras
+              </button>
+              ,{' '}
+              <button type="button" onClick={() => setQuery('ohm')} className="underline font-extrabold text-orange-600 dark:text-orange-400">
+                ohm
+              </button>
+              ,{' '}
+              <button type="button" onClick={() => setQuery('molaritas')} className="underline font-extrabold text-green-600 dark:text-green-400">
+                molaritas
+              </button>
+              , atau{' '}
+              <button type="button" onClick={() => setQuery('natrium')} className="underline font-extrabold text-green-600 dark:text-green-400">
+                natrium
+              </button>
+              .
             </p>
           )}
 
           {!hasAny && (
-            <div className="py-10 text-center text-sm text-slate-500 dark:text-slate-400">
-              Tidak ditemukan hasil untuk &ldquo;{query}&rdquo;. Coba kata kunci lain yang lebih singkat.
+            <div className="py-10 text-center space-y-3">
+              <AtomMascot mood="thinking" subjectId="matematika" size={78} className="mx-auto" />
+              <p className="text-sm font-bold text-slate-500 dark:text-slate-400">
+                Tidak ditemukan hasil untuk &ldquo;{query}&rdquo;. Coba kata kunci lain yang lebih singkat.
+              </p>
             </div>
           )}
 
           {results.chapters.length > 0 && (
             <div>
-              <h3 className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 px-2 mb-1.5">
+              <h3 className="flex items-center gap-1.5 font-display text-xs font-black text-slate-500 dark:text-slate-400 px-2 mb-2">
                 <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
                 {q ? 'Materi & Bab' : 'Rekomendasi Bab'}
               </h3>
-              <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
+              <div className="space-y-1.5">
                 {results.chapters.map((ch) => {
                   const style = SUBJECT_STYLES[ch.subjectId];
                   return (
@@ -159,22 +179,22 @@ export function GlobalSearchModal({
                         onOpenChapter(ch.id);
                         onClose();
                       }}
-                      className="w-full min-h-[52px] flex items-center justify-between gap-3 px-2 py-2.5 text-left rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors"
+                      className="w-full min-h-[54px] flex items-center justify-between gap-3 px-3 py-2.5 text-left rounded-2xl border-2 border-transparent hover:border-slate-200 dark:hover:border-[#2C424E] hover:bg-slate-50 dark:hover:bg-[#131F24] chunky-press"
                     >
-                      <div className="flex items-start gap-3 min-w-0">
-                        <span className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${style.bgSoft} ${style.text}`}>
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span className={`w-9 h-9 rounded-xl border-2 flex items-center justify-center shrink-0 ${style.bgTint} ${style.text} ${style.border}`}>
                           <SubjectIcon subjectId={ch.subjectId} className="w-4 h-4" />
                         </span>
                         <div className="min-w-0">
-                          <div className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
+                          <div className="font-display text-sm font-extrabold text-slate-900 dark:text-slate-100 truncate">
                             {ch.title}
                           </div>
-                          <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                          <div className="text-xs font-bold text-slate-500 dark:text-slate-400 truncate">
                             {subjectMap[ch.subjectId].name} · Bab {ch.order} · {ch.level}
                           </div>
                         </div>
                       </div>
-                      <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" />
+                      <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" strokeWidth={2.5} />
                     </button>
                   );
                 })}
@@ -184,11 +204,11 @@ export function GlobalSearchModal({
 
           {results.formulas.length > 0 && (
             <div>
-              <h3 className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 px-2 mb-1.5">
+              <h3 className="flex items-center gap-1.5 font-display text-xs font-black text-slate-500 dark:text-slate-400 px-2 mb-2">
                 <Sigma className="w-3.5 h-3.5" aria-hidden="true" />
                 Rumus Cepat
               </h3>
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 {results.formulas.map((f) => (
                   <button
                     key={f.id}
@@ -197,15 +217,15 @@ export function GlobalSearchModal({
                       onOpenFormula(f.name);
                       onClose();
                     }}
-                    className="w-full text-left px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors"
+                    className="w-full text-left px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 dark:border-[#2C424E] hover:bg-slate-50 dark:hover:bg-[#131F24] chunky-press"
                   >
-                    <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 mb-1">
-                      <span className={`font-medium ${SUBJECT_STYLES[f.subjectId].text}`}>
+                    <div className="flex items-center justify-between gap-2 text-xs font-extrabold mb-1">
+                      <span className={SUBJECT_STYLES[f.subjectId].text}>
                         {subjectMap[f.subjectId].name}
                       </span>
-                      <span className="truncate">{f.chapterTitle}</span>
+                      <span className="text-slate-500 dark:text-slate-400 truncate">{f.chapterTitle}</span>
                     </div>
-                    <div className="text-sm font-medium text-slate-900 dark:text-slate-100">
+                    <div className="font-display text-sm font-black text-slate-900 dark:text-slate-100">
                       {f.name}
                     </div>
                     <div className="mt-1 overflow-x-auto no-scrollbar text-sm">
@@ -219,11 +239,11 @@ export function GlobalSearchModal({
 
           {results.elements.length > 0 && (
             <div>
-              <h3 className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 px-2 mb-1.5">
+              <h3 className="flex items-center gap-1.5 font-display text-xs font-black text-slate-500 dark:text-slate-400 px-2 mb-2">
                 <FlaskConical className="w-3.5 h-3.5" aria-hidden="true" />
                 Unsur Kimia
               </h3>
-              <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
+              <div className="space-y-1.5">
                 {results.elements.map((el) => (
                   <button
                     key={el.number}
@@ -232,22 +252,22 @@ export function GlobalSearchModal({
                       onOpenElement(el.number);
                       onClose();
                     }}
-                    className="w-full min-h-[48px] flex items-center justify-between gap-3 px-2 py-2 text-left rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors"
+                    className="w-full min-h-[52px] flex items-center justify-between gap-3 px-3 py-2 text-left rounded-2xl border-2 border-transparent hover:border-slate-200 dark:hover:border-[#2C424E] hover:bg-slate-50 dark:hover:bg-[#131F24] chunky-press"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className="w-9 h-9 rounded-lg border border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-950/50 text-green-800 dark:text-green-300 font-mono text-sm font-semibold flex items-center justify-center shrink-0">
+                      <span className="w-10 h-10 rounded-xl border-2 border-green-300 dark:border-green-700 bg-green-100 dark:bg-green-950/60 text-green-800 dark:text-green-300 font-display text-sm font-black flex items-center justify-center shrink-0">
                         {el.symbol}
                       </span>
                       <div className="min-w-0">
-                        <div className="text-sm font-medium text-slate-900 dark:text-slate-100">
+                        <div className="font-display text-sm font-extrabold text-slate-900 dark:text-slate-100">
                           {el.nameId}
                         </div>
-                        <div className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                        <div className="text-xs font-bold text-slate-500 dark:text-slate-400 tabular-nums">
                           No. Atom {el.number} · Massa {el.mass} · Gol. {el.group}
                         </div>
                       </div>
                     </div>
-                    <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" />
+                    <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" strokeWidth={2.5} />
                   </button>
                 ))}
               </div>

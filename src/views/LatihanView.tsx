@@ -3,17 +3,20 @@ import {
   ArrowRight,
   CheckCircle2,
   Clock,
+  Lightbulb,
   RotateCcw,
   Timer,
   Trophy,
+  X,
   XCircle,
 } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { SUBJECT_STYLES } from '../data';
-import { useContent } from '../context/ContentContext';
-import { Question, SubjectId, UserProgress } from '../types';
+import { CSSProperties, useCallback, useEffect, useMemo, useState } from 'react';
+import { AtomMascot } from '../components/AtomMascot';
 import { MathFormula } from '../components/MathFormula';
 import { SubjectIcon } from '../components/SubjectIcon';
+import { useContent } from '../context/ContentContext';
+import { SUBJECT_STYLES } from '../data';
+import { Question, SubjectId, UserProgress } from '../types';
 
 interface LatihanViewProps {
   initialSubject: SubjectId;
@@ -58,6 +61,8 @@ export function LatihanView({
   const [sessionQuestions, setSessionQuestions] = useState<Question[]>([]);
   const [currentIdx, setCurrentIdx] = useState(0);
   const [answers, setAnswers] = useState<Record<string, number>>({});
+  // For 'bebas' mode: staged pick before pressing PERIKSA
+  const [pendingPick, setPendingPick] = useState<number | null>(null);
   const [secondsLeft, setSecondsLeft] = useState(0);
   const [examDuration, setExamDuration] = useState(0);
   const [recordedExam, setRecordedExam] = useState(false);
@@ -66,6 +71,11 @@ export function LatihanView({
     setSubject(initialSubject);
   }, [initialSubject]);
 
+  // Reset staged pick when switching questions
+  useEffect(() => {
+    setPendingPick(null);
+  }, [currentIdx]);
+
   const pool = useMemo(() => questionsBySubject[subject] ?? [], [questionsBySubject, subject]);
   const style = SUBJECT_STYLES[subject];
 
@@ -73,7 +83,6 @@ export function LatihanView({
     setStage('summary');
   }, []);
 
-  // Exam countdown timer
   useEffect(() => {
     if (stage !== 'playing' || mode !== 'ujian') return;
     if (secondsLeft <= 0) {
@@ -86,7 +95,6 @@ export function LatihanView({
     return () => window.clearInterval(timer);
   }, [stage, mode, secondsLeft, finishExam]);
 
-  // Persist exam score exactly once when entering summary
   useEffect(() => {
     if (stage !== 'summary' || mode !== 'ujian' || recordedExam) return;
     const correct = sessionQuestions.reduce(
@@ -100,10 +108,11 @@ export function LatihanView({
   const startSession = () => {
     const shuffled = shuffleArray(pool);
     const chosen = mode === 'ujian' ? shuffled.slice(0, Math.min(examCount, pool.length)) : shuffled;
-    const totalSec = chosen.length * 60; // 1 menit per soal
+    const totalSec = chosen.length * 60;
     setSessionQuestions(chosen);
     setCurrentIdx(0);
     setAnswers({});
+    setPendingPick(null);
     setSecondsLeft(totalSec);
     setExamDuration(totalSec);
     setRecordedExam(false);
@@ -114,29 +123,35 @@ export function LatihanView({
   const handleSelectOption = (question: Question, optIdx: number) => {
     if (mode === 'bebas') {
       if (answers[question.id] !== undefined) return;
-      setAnswers((prev) => ({ ...prev, [question.id]: optIdx }));
-      onRecordAnswer(optIdx === question.correctIndex);
+      setPendingPick(optIdx);
     } else {
       setAnswers((prev) => ({ ...prev, [question.id]: optIdx }));
     }
   };
 
+  const handleCheckAnswer = (question: Question) => {
+    if (pendingPick === null || answers[question.id] !== undefined) return;
+    setAnswers((prev) => ({ ...prev, [question.id]: pendingPick }));
+    onRecordAnswer(pendingPick === question.correctIndex);
+    setPendingPick(null);
+  };
+
   // ====== SETUP SCREEN ======
   if (stage === 'setup') {
     return (
-      <div className="space-y-6">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+      <div className="space-y-6 animate-page-enter">
+        <div className="space-y-1">
+          <h1 className="font-display text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-slate-100">
             Latihan Soal
           </h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            Pilih mata pelajaran dan mode belajar. Setiap soal dilengkapi pembahasan singkat yang gampang diikuti.
+          <p className="text-sm font-medium text-slate-600 dark:text-slate-300 leading-relaxed">
+            Pilih mata pelajaran dan mode belajar. Setiap soal dilengkapi pembahasan yang jelas.
           </p>
         </div>
 
-        {/* Select Subject */}
+        {/* 1. Subject cards */}
         <section className="space-y-3">
-          <h2 className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+          <h2 className="font-display text-base font-black text-slate-800 dark:text-slate-200">
             1. Pilih Mata Pelajaran
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -150,25 +165,37 @@ export function LatihanView({
                   key={subj.id}
                   type="button"
                   onClick={() => setSubject(subj.id)}
-                  className={`p-4 rounded-2xl border text-left transition-colors ${
+                  className={`p-4 rounded-[20px] border-2 text-left ${
                     active
-                      ? `${s.border} ${s.bgSoft}`
-                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
+                      ? `${s.bgSolid} text-white border-black/15 chunky-btn ${s.lipClass}`
+                      : 'chunky-surface-btn'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className={s.text}>
-                      <SubjectIcon subjectId={subj.id} className="w-5 h-5" />
+                    <span
+                      className={`w-11 h-11 rounded-2xl flex items-center justify-center ${
+                        active ? 'bg-white/22 text-white' : `${s.bgSoft} ${s.text}`
+                      }`}
+                    >
+                      <SubjectIcon subjectId={subj.id} className="w-6 h-6" />
                     </span>
-                    <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                    <span
+                      className={`font-display text-xs font-black tabular-nums ${
+                        active ? 'text-white/90' : 'text-slate-500 dark:text-slate-400'
+                      }`}
+                    >
                       {count} soal
                     </span>
                   </div>
-                  <div className="mt-3 text-base font-semibold text-slate-900 dark:text-slate-100">
-                    {subj.name}
-                  </div>
-                  <div className="mt-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
-                    {best ? `Skor terbaik: ${best.score} (${best.correct}/${best.total})` : 'Belum ada skor ujian'}
+                  <div className="mt-3.5 font-display text-lg font-black">{subj.name}</div>
+                  <div
+                    className={`mt-1 text-xs font-bold tabular-nums ${
+                      active ? 'text-white/85' : 'text-slate-500 dark:text-slate-400'
+                    }`}
+                  >
+                    {best
+                      ? `Skor terbaik: ${best.score} (${best.correct}/${best.total})`
+                      : 'Belum ada skor ujian'}
                   </div>
                 </button>
               );
@@ -176,80 +203,78 @@ export function LatihanView({
           </div>
         </section>
 
-        {/* Select Mode */}
+        {/* 2. Mode selection */}
         <section className="space-y-3">
-          <h2 className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+          <h2 className="font-display text-base font-black text-slate-800 dark:text-slate-200">
             2. Pilih Mode
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <button
               type="button"
               onClick={() => setMode('bebas')}
-              className={`p-4 rounded-2xl border text-left transition-colors ${
+              className={`p-4 sm:p-5 rounded-[20px] border-2 text-left ${
                 mode === 'bebas'
-                  ? 'border-slate-900 dark:border-slate-200 bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900'
-                  : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
+                  ? 'bg-emerald-600 text-white border-emerald-700 chunky-btn lip-green'
+                  : 'chunky-surface-btn'
               }`}
             >
-              <div className="text-base font-semibold">Latihan Bebas</div>
+              <div className="font-display text-lg font-black">Latihan Bebas</div>
               <p
-                className={`mt-1 text-xs sm:text-sm leading-relaxed ${
-                  mode === 'bebas'
-                    ? 'text-slate-300 dark:text-slate-600'
-                    : 'text-slate-600 dark:text-slate-400'
+                className={`mt-1 text-xs sm:text-sm font-medium leading-relaxed ${
+                  mode === 'bebas' ? 'text-white/90' : 'text-slate-500 dark:text-slate-400'
                 }`}
               >
-                Tanpa timer. Langsung tahu benar atau salah beserta pembahasan setelah memilih jawaban.
+                Tanpa timer. Pilih jawaban lalu ketuk Periksa untuk langsung lihat benar/salah dan pembahasan.
               </p>
             </button>
 
             <button
               type="button"
               onClick={() => setMode('ujian')}
-              className={`p-4 rounded-2xl border text-left transition-colors ${
+              className={`p-4 sm:p-5 rounded-[20px] border-2 text-left ${
                 mode === 'ujian'
-                  ? 'border-slate-900 dark:border-slate-200 bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900'
-                  : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
+                  ? 'bg-amber-400 text-amber-950 border-amber-500 chunky-btn lip-amber'
+                  : 'chunky-surface-btn'
               }`}
             >
-              <div className="flex items-center gap-2 text-base font-semibold">
-                <Timer className="w-4 h-4" aria-hidden="true" />
+              <div className="flex items-center gap-2 font-display text-lg font-black">
+                <Timer className="w-5 h-5" strokeWidth={2.5} aria-hidden="true" />
                 Mode Ujian
               </div>
               <p
-                className={`mt-1 text-xs sm:text-sm leading-relaxed ${
-                  mode === 'ujian'
-                    ? 'text-slate-300 dark:text-slate-600'
-                    : 'text-slate-600 dark:text-slate-400'
+                className={`mt-1 text-xs sm:text-sm font-medium leading-relaxed ${
+                  mode === 'ujian' ? 'text-amber-950/85' : 'text-slate-500 dark:text-slate-400'
                 }`}
               >
-                Pakai hitung mundur (1 menit per soal). Skor dan review lengkap muncul di akhir sesi.
+                Hitung mundur 1 menit per soal. Skor akhir dan review lengkap muncul setelah selesai.
               </p>
             </button>
           </div>
         </section>
 
-        {/* Exam question count */}
+        {/* 3. Exam question count */}
         {mode === 'ujian' && (
           <section className="space-y-2.5">
-            <h2 className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+            <h2 className="font-display text-base font-black text-slate-800 dark:text-slate-200">
               3. Jumlah Soal Ujian
             </h2>
-            <div className="flex flex-wrap gap-2">
-              {[5, 10, 15, pool.length].filter((v, i, a) => v <= pool.length && a.indexOf(v) === i).map((num) => (
-                <button
-                  key={num}
-                  type="button"
-                  onClick={() => setExamCount(num)}
-                  className={`min-h-[42px] px-4 rounded-xl text-sm font-medium tabular-nums border transition-colors ${
-                    examCount === num
-                      ? `${style.bgSolid} text-white border-transparent`
-                      : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
-                  }`}
-                >
-                  {num} soal ({num} menit)
-                </button>
-              ))}
+            <div className="flex flex-wrap gap-2.5">
+              {[5, 10, 15, pool.length]
+                .filter((v, i, a) => v <= pool.length && a.indexOf(v) === i)
+                .map((num) => (
+                  <button
+                    key={num}
+                    type="button"
+                    onClick={() => setExamCount(num)}
+                    className={`min-h-[46px] px-4 rounded-2xl border-2 font-display text-sm font-black tabular-nums ${
+                      examCount === num
+                        ? `${style.bgSolid} text-white border-black/15 chunky-btn ${style.lipClass}`
+                        : 'chunky-surface-btn'
+                    }`}
+                  >
+                    {num} soal ({num} mnt)
+                  </button>
+                ))}
             </div>
           </section>
         )}
@@ -258,10 +283,10 @@ export function LatihanView({
           <button
             type="button"
             onClick={startSession}
-            className={`w-full sm:w-auto min-h-[48px] px-7 rounded-xl text-sm font-semibold text-white inline-flex items-center justify-center gap-2 transition-colors ${style.bgSolid} ${style.bgSolidHover}`}
+            className={`w-full sm:w-auto min-h-[54px] px-8 rounded-2xl border-2 border-black/15 font-display text-base font-black text-white inline-flex items-center justify-center gap-2 chunky-btn ${style.bgSolid} ${style.lipClass}`}
           >
-            Mulai {mode === 'bebas' ? 'latihan' : 'ujian'} {subjectMap[subject].name}
-            <ArrowRight className="w-4 h-4" />
+            Mulai {mode === 'bebas' ? 'Latihan' : 'Ujian'} {subjectMap[subject].name}
+            <ArrowRight className="w-5 h-5" strokeWidth={2.6} />
           </button>
         </div>
       </div>
@@ -280,136 +305,142 @@ export function LatihanView({
     const elapsedSec = Math.max(0, examDuration - secondsLeft);
 
     return (
-      <div className="space-y-6">
-        <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-7 space-y-5">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
+      <div className="space-y-6 animate-page-enter">
+        <div className="chunky-card p-5 sm:p-7 space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-5">
+            <AtomMascot
+              mood={score >= 70 ? 'celebrate' : score >= 50 ? 'happy' : 'thinking'}
+              subjectId={subject}
+              size={88}
+              className="mx-auto sm:mx-0"
+            />
+            <div className="flex-1 text-center sm:text-left">
+              <div className="text-xs font-extrabold text-slate-500 dark:text-slate-400">
                 Hasil {mode === 'ujian' ? 'Ujian' : 'Latihan'} ·{' '}
                 <span className={style.text}>{subjectMap[subject].name}</span>
               </div>
-              <h1 className="mt-1 text-3xl sm:text-4xl font-bold tabular-nums text-slate-900 dark:text-slate-100">
+              <h1 className="mt-1 font-display text-4xl sm:text-5xl font-black tabular-nums text-slate-900 dark:text-slate-100">
                 Skor {score}
               </h1>
-              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+              <p className="mt-1.5 text-sm font-semibold text-slate-600 dark:text-slate-300 leading-relaxed">
                 {score >= 80
-                  ? 'Mantap! Pemahamanmu di mapel ini sudah kuat.'
+                  ? 'Mantap sekali! Pemahamanmu di mapel ini sudah kuat.'
                   : score >= 60
-                    ? 'Lumayan bagus. Cek pembahasan soal yang masih keliru di bawah ini.'
-                    : 'Nggak apa-apa, ini buat belajar. Coba baca ulang bab yang terkait lalu ulangi lagi.'}
+                    ? 'Lumayan bagus! Cek pembahasan soal yang masih keliru di bawah ini.'
+                    : 'Nggak apa-apa, ini buat belajar. Baca ulang babnya lalu coba lagi yuk!'}
               </p>
             </div>
-            <span className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${style.bgSoft} ${style.text}`}>
-              <Trophy className="w-6 h-6" aria-hidden="true" />
+            <span className="hidden sm:flex w-16 h-16 rounded-2xl bg-amber-400 text-amber-950 border-2 border-amber-500 items-center justify-center shrink-0 shadow-[0_4px_0_#d97706]">
+              <Trophy className="w-8 h-8" strokeWidth={2.5} aria-hidden="true" />
             </span>
           </div>
 
-          <div className="grid grid-cols-3 gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
-            <div>
-              <div className="text-xs text-slate-500 dark:text-slate-400">Benar</div>
-              <div className="text-lg font-bold tabular-nums text-green-700 dark:text-green-400">
+          <div className="grid grid-cols-3 gap-2.5 pt-4 border-t-2 border-slate-100 dark:border-[#253842]">
+            <div className="rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border-2 border-emerald-200 dark:border-emerald-700/60 p-3 text-center">
+              <div className="text-xs font-bold text-emerald-700 dark:text-emerald-300">Benar</div>
+              <div className="mt-0.5 font-display text-xl font-black tabular-nums text-emerald-800 dark:text-emerald-200">
                 {correctCount}/{total}
               </div>
             </div>
-            <div>
-              <div className="text-xs text-slate-500 dark:text-slate-400">Salah / Kosong</div>
-              <div className="text-lg font-bold tabular-nums text-red-700 dark:text-red-400">
-                {total - correctCount} {unanswered > 0 ? `(${unanswered} kosong)` : ''}
+            <div className="rounded-2xl bg-rose-50 dark:bg-rose-950/40 border-2 border-rose-200 dark:border-rose-700/60 p-3 text-center">
+              <div className="text-xs font-bold text-rose-700 dark:text-rose-300">Salah</div>
+              <div className="mt-0.5 font-display text-xl font-black tabular-nums text-rose-800 dark:text-rose-200">
+                {total - correctCount}
+                {unanswered > 0 && (
+                  <span className="block text-[10px] font-bold">({unanswered} kosong)</span>
+                )}
               </div>
             </div>
-            <div>
-              <div className="text-xs text-slate-500 dark:text-slate-400">
-                {mode === 'ujian' ? 'Waktu terpakai' : 'Status'}
+            <div className="rounded-2xl bg-slate-50 dark:bg-[#131F24] border-2 border-slate-200 dark:border-[#2C424E] p-3 text-center">
+              <div className="text-xs font-bold text-slate-500 dark:text-slate-400">
+                {mode === 'ujian' ? 'Waktu' : 'Status'}
               </div>
-              <div className="text-lg font-bold tabular-nums text-slate-900 dark:text-slate-100">
-                {mode === 'ujian' ? formatTimer(elapsedSec) : 'Selesai'}
+              <div className="mt-0.5 font-display text-xl font-black tabular-nums text-slate-900 dark:text-slate-100">
+                {mode === 'ujian' ? formatTimer(elapsedSec) : 'Beres'}
               </div>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
+          <div className="flex flex-col sm:flex-row gap-3 pt-1">
             <button
               type="button"
               onClick={startSession}
-              className={`min-h-[44px] px-5 rounded-xl text-sm font-semibold text-white inline-flex items-center justify-center gap-2 transition-colors ${style.bgSolid} ${style.bgSolidHover}`}
+              className={`flex-1 min-h-[50px] px-5 rounded-2xl border-2 border-black/15 font-display text-sm sm:text-base font-black text-white inline-flex items-center justify-center gap-2 chunky-btn ${style.bgSolid} ${style.lipClass}`}
             >
-              <RotateCcw className="w-4 h-4" />
+              <RotateCcw className="w-5 h-5" strokeWidth={2.5} />
               Ulangi sesi baru
             </button>
             <button
               type="button"
               onClick={() => setStage('setup')}
-              className="min-h-[44px] px-5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+              className="chunky-surface-btn flex-1 min-h-[50px] px-5 font-display text-sm sm:text-base font-extrabold"
             >
               Ganti mapel atau mode
             </button>
           </div>
         </div>
 
-        {/* Review all questions */}
-        <section className="space-y-3">
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+        {/* Review */}
+        <section className="space-y-3.5">
+          <h2 className="font-display text-xl font-black tracking-tight text-slate-900 dark:text-slate-100">
             Review Jawaban &amp; Pembahasan
           </h2>
-          <div className="space-y-3">
+          <div className="space-y-3.5">
             {sessionQuestions.map((q, idx) => {
               const userPick = answers[q.id];
               const isCorrect = userPick === q.correctIndex;
               const ch = chapterMap[q.chapterId];
               return (
-                <div
-                  key={q.id}
-                  className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-2.5"
-                >
+                <div key={q.id} className="chunky-card p-4 sm:p-5 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="text-slate-500 dark:text-slate-400 tabular-nums">
+                    <span className="font-bold text-slate-500 dark:text-slate-400 tabular-nums">
                       Soal {idx + 1} · {ch?.title ?? q.chapterId}
                     </span>
                     <span
-                      className={`inline-flex items-center gap-1 font-semibold ${
+                      className={`inline-flex items-center gap-1 font-extrabold ${
                         isCorrect
-                          ? 'text-green-700 dark:text-green-400'
-                          : 'text-red-700 dark:text-red-400'
+                          ? 'text-emerald-700 dark:text-emerald-400'
+                          : 'text-rose-700 dark:text-rose-400'
                       }`}
                     >
                       {isCorrect ? (
                         <>
-                          <CheckCircle2 className="w-3.5 h-3.5" /> Benar
+                          <CheckCircle2 className="w-4 h-4" /> Benar
                         </>
                       ) : (
                         <>
-                          <XCircle className="w-3.5 h-3.5" />{' '}
+                          <XCircle className="w-4 h-4" />{' '}
                           {userPick === undefined ? 'Tidak dijawab' : 'Kurang tepat'}
                         </>
                       )}
                     </span>
                   </div>
-                  <p className="text-sm sm:text-base font-medium text-slate-900 dark:text-slate-100">
+                  <p className="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100 leading-relaxed">
                     {q.question}
                   </p>
                   {q.formulaLatex && (
-                    <div className="px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 overflow-x-auto">
+                    <div className="px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-[#131F24] border-2 border-slate-200 dark:border-[#2C424E] overflow-x-auto">
                       <MathFormula latex={q.formulaLatex} />
                     </div>
                   )}
-                  <div className="text-xs sm:text-sm space-y-1">
+                  <div className="text-xs sm:text-sm space-y-1 font-semibold">
                     {userPick !== undefined && !isCorrect && (
-                      <p className="text-red-700 dark:text-red-400">
-                        Jawabanmu: <span className="font-medium">{q.options[userPick]}</span>
+                      <p className="text-rose-700 dark:text-rose-400">
+                        Jawabanmu: <span className="font-extrabold">{q.options[userPick]}</span>
                       </p>
                     )}
-                    <p className="text-green-700 dark:text-green-400">
-                      Kunci jawaban: <span className="font-semibold">{q.options[q.correctIndex]}</span>
+                    <p className="text-emerald-700 dark:text-emerald-400">
+                      Kunci jawaban: <span className="font-extrabold">{q.options[q.correctIndex]}</span>
                     </p>
                   </div>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed pt-2 border-t border-slate-100 dark:border-slate-800">
+                  <div className="rounded-2xl bg-slate-50 dark:bg-[#131F24] border-2 border-slate-200 dark:border-[#2C424E] p-3 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
                     {q.explanation}
-                  </p>
+                  </div>
                   {ch && (
                     <button
                       type="button"
                       onClick={() => onOpenChapter(ch.id)}
-                      className={`text-xs font-semibold hover:underline ${style.text}`}
+                      className={`text-xs font-extrabold hover:underline ${style.text}`}
                     >
                       Buka materi: {ch.title}
                     </button>
@@ -423,60 +454,70 @@ export function LatihanView({
     );
   }
 
-  // ====== PLAYING SCREEN ======
+  // ====== PLAYING SCREEN (Quiz Game UI) ======
   const currentQ = sessionQuestions[currentIdx];
-  const selectedOpt = answers[currentQ.id];
-  const isAnswered = selectedOpt !== undefined;
+  const checkedOpt = answers[currentQ.id];
+  const isChecked = mode === 'bebas' && checkedOpt !== undefined;
+  const isCorrectChecked = isChecked && checkedOpt === currentQ.correctIndex;
+  const activeSelection = mode === 'bebas' ? (isChecked ? checkedOpt : pendingPick) : checkedOpt;
   const answeredCount = Object.keys(answers).length;
   const isLast = currentIdx === sessionQuestions.length - 1;
   const ch = chapterMap[currentQ.chapterId];
   const optionLabels = ['A', 'B', 'C', 'D'];
   const lowTime = mode === 'ujian' && secondsLeft <= 60;
+  const progressPct = ((currentIdx + (isChecked ? 1 : 0.35)) / sessionQuestions.length) * 100;
 
   return (
-    <div className="space-y-5">
-      {/* Top status bar */}
-      <div className="flex items-center justify-between gap-3">
+    <div className="space-y-4 sm:space-y-5 pb-28 sm:pb-6 animate-page-enter">
+      {/* Top game bar: Exit X + thick rounded progress bar + timer */}
+      <div className="flex items-center gap-3">
         <button
           type="button"
           onClick={() => setStage('setup')}
-          className="min-h-[42px] px-3 -ml-3 rounded-xl inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors"
+          aria-label="Keluar dari sesi"
+          className="min-h-[44px] min-w-[44px] rounded-2xl flex items-center justify-center chunky-surface-btn shrink-0"
         >
-          <ArrowLeft className="w-4 h-4" />
-          Keluar
+          <X className="w-5 h-5" strokeWidth={2.7} />
         </button>
 
-        <div className="flex items-center gap-3 text-xs sm:text-sm tabular-nums">
-          <span className="text-slate-600 dark:text-slate-300 font-medium">
-            {currentIdx + 1} / {sessionQuestions.length}
-          </span>
-          {mode === 'ujian' && (
-            <span
-              className={`inline-flex items-center gap-1.5 font-mono font-semibold px-2.5 py-1 rounded-lg ${
-                lowTime
-                  ? 'bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-400'
-                  : 'bg-slate-200/80 text-slate-800 dark:bg-slate-800 dark:text-slate-200'
-              }`}
-            >
-              <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-              {formatTimer(secondsLeft)}
-            </span>
-          )}
-        </div>
-      </div>
-
-      {/* Linear progress bar */}
-      <div className="h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+        {/* Thick rounded game progress bar with subtle top highlight */}
         <div
-          className={`h-full rounded-full transition-all duration-200 ${style.bar}`}
-          style={{ width: `${((currentIdx + 1) / sessionQuestions.length) * 100}%` }}
-        />
+          className="flex-1 h-4 rounded-full bg-slate-200 dark:bg-[#253842] overflow-hidden p-0.5 border border-slate-300/60 dark:border-transparent"
+          role="progressbar"
+          aria-valuenow={currentIdx + 1}
+          aria-valuemin={1}
+          aria-valuemax={sessionQuestions.length}
+        >
+          <div
+            className={`relative h-full rounded-full transition-all duration-300 ${style.bar}`}
+            style={{ width: `${Math.max(8, Math.min(100, progressPct))}%` }}
+          >
+            <span className="absolute top-0.5 left-2 right-2 h-1 rounded-full bg-white/35" aria-hidden="true" />
+          </div>
+        </div>
+
+        {mode === 'ujian' ? (
+          <span
+            className={`inline-flex items-center gap-1.5 font-mono text-xs sm:text-sm font-bold px-3 py-2 rounded-2xl border-2 shrink-0 tabular-nums ${
+              lowTime
+                ? 'bg-rose-100 text-rose-800 border-rose-400 dark:bg-rose-950/60 dark:text-rose-200'
+                : 'bg-white text-slate-800 border-slate-200 dark:bg-[#1B2B33] dark:text-slate-100 dark:border-[#2C424E]'
+            }`}
+          >
+            <Clock className="w-4 h-4" strokeWidth={2.4} aria-hidden="true" />
+            {formatTimer(secondsLeft)}
+          </span>
+        ) : (
+          <span className="font-display text-sm font-black tabular-nums text-slate-600 dark:text-slate-300 shrink-0">
+            {currentIdx + 1}/{sessionQuestions.length}
+          </span>
+        )}
       </div>
 
       {/* Question Card */}
-      <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 space-y-5">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-          <span className={`font-semibold ${style.text}`}>{subjectMap[subject].name}</span>
+      <div key={currentQ.id} className="chunky-card p-4 sm:p-6 space-y-5 animate-page-enter">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-extrabold text-slate-500 dark:text-slate-400">
+          <span className={style.text}>{subjectMap[subject].name}</span>
           <span aria-hidden="true">·</span>
           <span>{ch?.title}</span>
           <span aria-hidden="true">·</span>
@@ -484,37 +525,47 @@ export function LatihanView({
         </div>
 
         <div className="space-y-3">
-          <h2 className="text-base sm:text-lg font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">
+          <h2 className="font-display text-lg sm:text-xl font-extrabold text-slate-900 dark:text-slate-100 leading-snug">
             {currentQ.question}
           </h2>
           {currentQ.formulaLatex && (
-            <div className="px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 overflow-x-auto">
+            <div className="px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-[#131F24] border-2 border-slate-200 dark:border-[#2C424E] overflow-x-auto">
               <MathFormula latex={currentQ.formulaLatex} display />
             </div>
           )}
         </div>
 
-        <div className="space-y-2.5">
+        {/* Chunky A-D option cards */}
+        <div className="space-y-3">
           {currentQ.options.map((opt, idx) => {
-            const isPicked = selectedOpt === idx;
+            const isPicked = activeSelection === idx;
             const isCorrect = idx === currentQ.correctIndex;
 
-            let optClass =
-              'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60';
+            let cls =
+              'bg-white dark:bg-[#1B2B33] border-slate-200 dark:border-[#2C424E] text-slate-800 dark:text-slate-100 shadow-[0_4px_0_#cbd5e1] dark:shadow-[0_4px_0_#0e191e] hover:bg-slate-50 dark:hover:bg-[#22353f]';
+            let badgeCls =
+              'bg-slate-100 dark:bg-[#131F24] text-slate-700 dark:text-slate-300 border-2 border-slate-200 dark:border-[#2C424E]';
+            let selectedShadow: CSSProperties | undefined;
 
-            if (mode === 'bebas' && isAnswered) {
+            if (isChecked) {
               if (isCorrect) {
-                optClass =
-                  'border-green-500 bg-green-50 text-green-950 dark:bg-green-950/50 dark:text-green-200 dark:border-green-600';
+                cls =
+                  'bg-emerald-100 dark:bg-emerald-950/60 border-emerald-500 text-emerald-950 dark:text-emerald-100 shadow-[0_4px_0_#16a34a]';
+                badgeCls = 'bg-emerald-600 text-white border-2 border-emerald-700';
               } else if (isPicked && !isCorrect) {
-                optClass =
-                  'border-red-500 bg-red-50 text-red-950 dark:bg-red-950/50 dark:text-red-200 dark:border-red-600';
+                cls =
+                  'bg-rose-100 dark:bg-rose-950/60 border-rose-500 text-rose-950 dark:text-rose-100 shadow-[0_4px_0_#dc2626]';
+                badgeCls = 'bg-rose-600 text-white border-2 border-rose-700';
               } else {
-                optClass =
-                  'border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 text-slate-400 dark:text-slate-500';
+                cls =
+                  'bg-slate-50 dark:bg-[#131F24] border-slate-200 dark:border-[#253842] text-slate-400 dark:text-slate-500 shadow-[0_2px_0_#e2e8f0] dark:shadow-[0_2px_0_#0e191e]';
+                badgeCls =
+                  'bg-slate-100 dark:bg-[#1B2B33] text-slate-400 dark:text-slate-500 border-2 border-slate-200 dark:border-[#253842]';
               }
-            } else if (mode === 'ujian' && isPicked) {
-              optClass = `${style.border} ${style.bgSoft} text-slate-900 dark:text-slate-100`;
+            } else if (isPicked) {
+              cls = `${style.bgTint} ${style.borderStrong} text-slate-900 dark:text-white`;
+              badgeCls = `${style.bgSolid} text-white border-2 border-black/15`;
+              selectedShadow = { boxShadow: `0 4px 0 ${style.hexMain}` };
             }
 
             return (
@@ -522,97 +573,185 @@ export function LatihanView({
                 key={idx}
                 type="button"
                 onClick={() => handleSelectOption(currentQ, idx)}
-                disabled={mode === 'bebas' && isAnswered}
-                className={`w-full min-h-[52px] px-4 py-3 rounded-xl border text-left flex items-center gap-3 transition-colors ${optClass}`}
+                disabled={isChecked}
+                style={selectedShadow}
+                className={`w-full min-h-[58px] px-3.5 sm:px-4 py-3 rounded-2xl border-2 text-left flex items-center gap-3 chunky-press ${cls}`}
               >
-                <span className="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold font-mono flex items-center justify-center shrink-0">
+                <span
+                  className={`w-9 h-9 rounded-xl font-display text-sm font-black flex items-center justify-center shrink-0 transition-colors ${badgeCls}`}
+                >
                   {optionLabels[idx]}
                 </span>
-                <span className="text-sm sm:text-[15px] flex-1 leading-snug">{opt}</span>
-                {mode === 'bebas' && isAnswered && isCorrect && (
-                  <CheckCircle2 className="w-5 h-5 text-green-600 dark:text-green-400 shrink-0" aria-label="Benar" />
+                <span className="text-sm sm:text-[15px] font-bold flex-1 leading-snug">{opt}</span>
+                {isChecked && isCorrect && (
+                  <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" strokeWidth={2.6} aria-label="Jawaban benar" />
                 )}
-                {mode === 'bebas' && isAnswered && isPicked && !isCorrect && (
-                  <XCircle className="w-5 h-5 text-red-600 dark:text-red-400 shrink-0" aria-label="Salah" />
+                {isChecked && isPicked && !isCorrect && (
+                  <XCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" strokeWidth={2.6} aria-label="Jawaban salah" />
+                )}
+                {mode === 'ujian' && isPicked && (
+                  <CheckCircle2 className={`w-5 h-5 shrink-0 ${style.text}`} strokeWidth={2.6} aria-label="Dipilih" />
                 )}
               </button>
             );
           })}
         </div>
 
-        {/* Immediate feedback in Latihan Bebas mode */}
-        {mode === 'bebas' && isAnswered && (
-          <div
-            className={`rounded-xl p-4 space-y-1.5 text-sm border ${
-              selectedOpt === currentQ.correctIndex
-                ? 'bg-green-50 border-green-200 text-green-950 dark:bg-green-950/40 dark:border-green-800 dark:text-green-200'
-                : 'bg-red-50 border-red-200 text-red-950 dark:bg-red-950/40 dark:border-red-800 dark:text-red-200'
-            }`}
-          >
-            <div className="font-semibold">
-              {selectedOpt === currentQ.correctIndex
-                ? 'Benar! Mantap.'
-                : `Belum tepat. Jawaban yang benar: ${optionLabels[currentQ.correctIndex]}.`}
-            </div>
-            <p className="leading-relaxed opacity-90">{currentQ.explanation}</p>
+        {/* Action row inside card for Ujian mode */}
+        {mode === 'ujian' && (
+          <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-2.5 pt-3 border-t-2 border-slate-100 dark:border-[#253842]">
+            <button
+              type="button"
+              onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
+              disabled={currentIdx === 0}
+              className="chunky-surface-btn min-h-[48px] px-4 text-sm font-extrabold disabled:opacity-40 inline-flex items-center justify-center gap-1.5"
+            >
+              <ArrowLeft className="w-4 h-4" strokeWidth={2.5} />
+              Sebelumnya
+            </button>
+
+            {!isLast ? (
+              <button
+                type="button"
+                onClick={() => setCurrentIdx((i) => Math.min(sessionQuestions.length - 1, i + 1))}
+                className={`min-h-[48px] px-6 rounded-2xl border-2 border-black/15 font-display text-sm font-black text-white inline-flex items-center justify-center gap-2 chunky-btn ${style.bgSolid} ${style.lipClass}`}
+              >
+                Soal berikutnya
+                <ArrowRight className="w-4 h-4" strokeWidth={2.6} />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={finishExam}
+                className="min-h-[48px] px-6 rounded-2xl border-2 border-emerald-700 font-display text-sm font-black bg-emerald-600 text-white inline-flex items-center justify-center gap-2 chunky-btn lip-green"
+              >
+                Selesai &amp; lihat skor
+                <ArrowRight className="w-4 h-4" strokeWidth={2.6} />
+              </button>
+            )}
           </div>
         )}
 
-        {/* Controls */}
-        <div className="flex items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
-          <button
-            type="button"
-            onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
-            disabled={currentIdx === 0}
-            className="min-h-[44px] px-4 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-300 disabled:opacity-40 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors inline-flex items-center gap-1.5"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Sebelumnya
-          </button>
-
-          {!isLast ? (
+        {/* Inline action bar for Latihan Bebas before checking */}
+        {mode === 'bebas' && !isChecked && (
+          <div className="flex items-center gap-3 pt-2 border-t-2 border-slate-100 dark:border-[#253842]">
+            {currentIdx > 0 && (
+              <button
+                type="button"
+                onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
+                aria-label="Soal sebelumnya"
+                className="chunky-surface-btn min-h-[52px] min-w-[52px] flex items-center justify-center shrink-0"
+              >
+                <ArrowLeft className="w-5 h-5" strokeWidth={2.5} />
+              </button>
+            )}
             <button
               type="button"
-              onClick={() => setCurrentIdx((i) => Math.min(sessionQuestions.length - 1, i + 1))}
-              className={`min-h-[44px] px-5 rounded-xl text-sm font-semibold text-white inline-flex items-center gap-1.5 transition-colors ${style.bgSolid} ${style.bgSolidHover}`}
+              disabled={pendingPick === null}
+              onClick={() => handleCheckAnswer(currentQ)}
+              className={`flex-1 min-h-[52px] px-6 rounded-2xl border-2 font-display text-base font-black tracking-wide transition-all ${
+                pendingPick === null
+                  ? 'bg-slate-200 dark:bg-[#253842] border-slate-300 dark:border-[#2C424E] text-slate-400 dark:text-slate-500 cursor-not-allowed'
+                  : 'bg-emerald-600 text-white border-emerald-700 chunky-btn lip-green'
+              }`}
             >
-              Berikutnya
-              <ArrowRight className="w-4 h-4" />
+              PERIKSA
             </button>
-          ) : (
-            <button
-              type="button"
-              onClick={finishExam}
-              className="min-h-[44px] px-5 rounded-xl text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white inline-flex items-center gap-1.5 transition-colors"
-            >
-              Selesai &amp; lihat skor
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          )}
-        </div>
+          </div>
+        )}
       </div>
 
-      {/* Quick question number jump strip (especially helpful in Ujian mode) */}
-      <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5 space-y-2">
-        <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 tabular-nums">
-          <span>Nomor soal</span>
-          <span>{answeredCount} dari {sessionQuestions.length} terjawab</span>
+      {/* Sliding Bottom Feedback Banner for Latihan Bebas */}
+      {mode === 'bebas' && isChecked && (
+        <div
+          role="status"
+          aria-live="polite"
+          className={`fixed bottom-[70px] lg:bottom-0 left-0 right-0 lg:left-[232px] z-35 border-t-2 px-4 sm:px-6 py-4 sm:py-5 animate-banner-up ${
+            isCorrectChecked
+              ? 'bg-emerald-100 dark:bg-[#143D28] border-emerald-400 dark:border-emerald-600 text-emerald-950 dark:text-emerald-100'
+              : 'bg-rose-100 dark:bg-[#4C1D24] border-rose-400 dark:border-rose-600 text-rose-950 dark:text-rose-100'
+          }`}
+        >
+          <div className="max-w-[820px] mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+            <div className="flex items-start gap-3 min-w-0">
+              <span
+                className={`w-11 h-11 rounded-full flex items-center justify-center shrink-0 text-white ${
+                  isCorrectChecked ? 'bg-emerald-600' : 'bg-rose-600'
+                }`}
+              >
+                {isCorrectChecked ? (
+                  <CheckCircle2 className="w-6 h-6" strokeWidth={2.8} />
+                ) : (
+                  <XCircle className="w-6 h-6" strokeWidth={2.8} />
+                )}
+              </span>
+              <div className="min-w-0 space-y-1">
+                <div className="font-display text-lg font-black leading-tight">
+                  {isCorrectChecked
+                    ? 'Mantap! Jawabanmu benar.'
+                    : `Jawaban benar: ${optionLabels[currentQ.correctIndex]}. ${currentQ.options[currentQ.correctIndex]}`}
+                </div>
+                <p className="text-xs sm:text-sm font-medium leading-relaxed opacity-90 flex items-start gap-1.5">
+                  <Lightbulb className="w-4 h-4 shrink-0 mt-0.5 opacity-80" aria-hidden="true" />
+                  <span>{currentQ.explanation}</span>
+                </p>
+              </div>
+            </div>
+
+            {!isLast ? (
+              <button
+                type="button"
+                onClick={() => setCurrentIdx((i) => Math.min(sessionQuestions.length - 1, i + 1))}
+                className={`min-h-[50px] px-7 rounded-2xl border-2 font-display text-base font-black text-white shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-2 chunky-btn ${
+                  isCorrectChecked
+                    ? 'bg-emerald-600 border-emerald-700 lip-green'
+                    : 'bg-rose-600 border-rose-700 lip-red'
+                }`}
+              >
+                LANJUT
+                <ArrowRight className="w-5 h-5" strokeWidth={2.8} />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={finishExam}
+                className={`min-h-[50px] px-7 rounded-2xl border-2 font-display text-base font-black text-white shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-2 chunky-btn ${
+                  isCorrectChecked
+                    ? 'bg-emerald-600 border-emerald-700 lip-green'
+                    : 'bg-rose-600 border-rose-700 lip-red'
+                }`}
+              >
+                LIHAT SKOR
+                <Trophy className="w-5 h-5" strokeWidth={2.5} />
+              </button>
+            )}
+          </div>
         </div>
-        <div className="flex flex-wrap gap-1.5">
+      )}
+
+      {/* Quick Question Number Navigator */}
+      <div className="chunky-card p-4 space-y-2.5">
+        <div className="flex items-center justify-between text-xs font-extrabold text-slate-500 dark:text-slate-400 tabular-nums">
+          <span>Navigasi soal</span>
+          <span>
+            {answeredCount} dari {sessionQuestions.length} terjawab
+          </span>
+        </div>
+        <div className="flex flex-wrap gap-2">
           {sessionQuestions.map((q, idx) => {
             const ans = answers[q.id];
             let chipClass =
-              'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border-transparent';
+              'bg-slate-100 text-slate-700 dark:bg-[#131F24] dark:text-slate-300 border-slate-200 dark:border-[#2C424E]';
             if (idx === currentIdx) {
-              chipClass = 'ring-2 ring-slate-900 dark:ring-slate-200 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border-transparent';
+              chipClass = `${style.bgSolid} text-white border-black/20`;
             } else if (ans !== undefined) {
               if (mode === 'bebas') {
                 chipClass =
                   ans === q.correctIndex
-                    ? 'bg-green-100 text-green-800 dark:bg-green-950/60 dark:text-green-300 border-transparent'
-                    : 'bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-300 border-transparent';
+                    ? 'bg-emerald-100 text-emerald-800 border-emerald-400 dark:bg-emerald-950/60 dark:text-emerald-300'
+                    : 'bg-rose-100 text-rose-800 border-rose-400 dark:bg-rose-950/60 dark:text-rose-300';
               } else {
-                chipClass = `${style.bgSoft} ${style.text} border-transparent`;
+                chipClass = `${style.bgTint} ${style.text} ${style.border}`;
               }
             }
             return (
@@ -620,7 +759,7 @@ export function LatihanView({
                 key={q.id}
                 type="button"
                 onClick={() => setCurrentIdx(idx)}
-                className={`w-9 h-9 rounded-lg border text-xs font-mono font-semibold tabular-nums transition-colors ${chipClass}`}
+                className={`w-10 h-10 rounded-xl border-2 font-display text-xs font-black tabular-nums chunky-press ${chipClass}`}
                 aria-label={`Ke soal ${idx + 1}`}
               >
                 {idx + 1}

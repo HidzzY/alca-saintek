@@ -4,7 +4,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Nunito", "Plus Jakarta Sans", ui-rounded, ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Nunito", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -13,6 +14,13 @@
     font-family: var(--font-sans);
     -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
   }
 
   body {
@@ -25,6 +33,14 @@
   input,
   select {
     touch-action: manipulation;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 2px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -49,9 +65,157 @@
   text-wrap: balance;
 }
 
-/* KaTeX responsive scrolling and dark mode readability */
+/* ====== Chunky Tactile Surfaces & Press Mechanics ====== */
+
+.chunky-card {
+  @apply bg-white dark:bg-[#1B2B33] border-2 border-slate-200 dark:border-[#2C424E] rounded-[20px];
+  box-shadow: 0 4px 0 #cbd5e1;
+}
+.dark .chunky-card {
+  box-shadow: 0 4px 0 #0e191e;
+}
+
+.chunky-card-flat {
+  @apply bg-white dark:bg-[#1B2B33] border-2 border-slate-200 dark:border-[#2C424E] rounded-[20px];
+}
+
+/* Neutral chunky pressable button/card */
+.chunky-press {
+  transition: transform 90ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 90ms cubic-bezier(0.16, 1, 0.3, 1), background-color 120ms ease;
+}
+
+.chunky-press:active:not(:disabled) {
+  transform: translateY(3px);
+}
+
+.chunky-surface-btn {
+  @apply bg-white dark:bg-[#1B2B33] border-2 border-slate-200 dark:border-[#2C424E] text-slate-800 dark:text-slate-100 rounded-2xl;
+  box-shadow: 0 4px 0 #cbd5e1;
+  transition: transform 90ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 90ms cubic-bezier(0.16, 1, 0.3, 1), background-color 120ms ease;
+}
+.dark .chunky-surface-btn {
+  box-shadow: 0 4px 0 #0e191e;
+}
+.chunky-surface-btn:hover:not(:disabled) {
+  @apply bg-slate-50 dark:bg-[#22353f];
+}
+.chunky-surface-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #cbd5e1;
+}
+.dark .chunky-surface-btn:active:not(:disabled) {
+  box-shadow: 0 1px 0 #0e191e;
+}
+
+/* Colored chunky 3D buttons using CSS custom prop --lip */
+.chunky-btn {
+  box-shadow: 0 4px 0 var(--lip, #1d4ed8);
+  transition: transform 90ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 90ms cubic-bezier(0.16, 1, 0.3, 1), filter 120ms ease;
+}
+.chunky-btn:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+.chunky-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--lip, #1d4ed8);
+}
+
+.chunky-node {
+  box-shadow: 0 6px 0 var(--node-lip, #1d4ed8);
+  transition: transform 100ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 100ms cubic-bezier(0.16, 1, 0.3, 1), filter 120ms ease;
+}
+.chunky-node:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+.chunky-node:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--node-lip, #1d4ed8);
+}
+
+.lip-blue { --lip: #1d4ed8; }
+.lip-orange { --lip: #c2410c; }
+.lip-green { --lip: #15803d; }
+.lip-amber { --lip: #b45309; }
+.lip-red { --lip: #b91c1c; }
+.lip-slate { --lip: #334155; }
+.dark .lip-slate { --lip: #0e191e; }
+
+/* ====== Subtle Playful Motion (Compositor-Only) ====== */
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-page-enter {
+  animation: pageEnter 190ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes floatBob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.animate-float-bob {
+  animation: floatBob 2.2s ease-in-out infinite;
+}
+
+@keyframes targetPulse {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.24);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.24);
+    opacity: 0;
+  }
+}
+.animate-target-pulse {
+  animation: targetPulse 2s ease-out infinite;
+}
+
+@keyframes bannerSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-banner-up {
+  animation: bannerSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes gentleOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-gentle-orbit {
+  animation: gentleOrbit 14s linear infinite;
+  transform-origin: center;
+}
+
+/* ====== KaTeX Responsive Scrolling & Dark Mode ====== */
 .katex-display {
-  margin: 0.5rem 0;
+  margin: 0.35rem 0;
   overflow-x: auto;
   overflow-y: hidden;
   padding: 0.25rem 0;
@@ -59,7 +223,7 @@
 }
 
 .dark .katex {
-  color: #e2e8f0;
+  color: #f1f5f9;
 }
 
 .pb-safe {
