@@ -139,7 +139,6 @@ export default function App() {
     if (!ch) return;
     setActiveSubject(ch.subjectId);
     setActiveChapterId(chapterId);
-    setActiveTab('materi');
     markChapterOpened(chapterId);
   };
 
@@ -179,7 +178,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#F7F9FC] text-slate-900 dark:bg-[#131F24] dark:text-slate-100 flex overflow-x-hidden">
       {/* Desktop Playful Navigation Rail (light-first, chunky active buttons) */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-[232px] lg:fixed lg:inset-y-0 lg:left-0 bg-white dark:bg-[#16242B] border-r-2 border-slate-200 dark:border-[#253842] p-4 z-30">
+      <aside className="hidden lg:flex lg:flex-col lg:w-[248px] lg:fixed lg:inset-y-0 lg:left-0 bg-white dark:bg-[#16242B] border-r-2 border-slate-200 dark:border-[#253842] p-4 z-30">
         <button
           type="button"
           onClick={() => navigateTab('beranda')}
@@ -200,13 +199,13 @@ export default function App() {
         <button
           type="button"
           onClick={() => setSearchOpen(true)}
-          className="mt-4 w-full min-h-[44px] px-3.5 chunky-surface-btn text-slate-500 dark:text-slate-300 text-sm font-semibold flex items-center justify-between gap-2"
+          className="mt-4 w-full min-h-[44px] px-3 chunky-surface-btn text-slate-500 dark:text-slate-300 text-sm font-semibold flex items-center justify-between gap-2"
         >
-          <span className="flex items-center gap-2 truncate">
+          <span className="flex items-center gap-2 whitespace-nowrap min-w-0">
             <Search className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>Cari materi...</span>
+            <span className="whitespace-nowrap">Cari materi...</span>
           </span>
-          <kbd className="font-mono text-[10px] px-1.5 py-0.5 rounded-md border border-slate-200 dark:border-[#2C424E] text-slate-400">
+          <kbd className="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded-md border border-slate-200 dark:border-[#2C424E] text-slate-400 whitespace-nowrap shrink-0 leading-none">
             Ctrl K
           </kbd>
         </button>
@@ -268,7 +267,7 @@ export default function App() {
       </aside>
 
       {/* Main Column */}
-      <div className="flex-1 flex flex-col min-w-0 lg:pl-[232px]">
+      <div className="flex-1 flex flex-col min-w-0 lg:pl-[248px]">
         {/* Mobile Sticky Top Bar */}
         <header className="lg:hidden sticky top-0 z-30 h-[56px] px-3.5 bg-white/92 dark:bg-[#16242B]/92 backdrop-blur-md border-b-2 border-slate-200 dark:border-[#253842] flex items-center justify-between gap-2">
           <button

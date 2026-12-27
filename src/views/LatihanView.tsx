@@ -666,7 +666,7 @@ export function LatihanView({
         <div
           role="status"
           aria-live="polite"
-          className={`fixed bottom-[70px] lg:bottom-0 left-0 right-0 lg:left-[232px] z-35 border-t-2 px-4 sm:px-6 py-4 sm:py-5 animate-banner-up ${
+          className={`fixed bottom-[70px] lg:bottom-0 left-0 right-0 lg:left-[248px] z-35 border-t-2 px-4 sm:px-6 py-4 sm:py-5 animate-banner-up ${
             isCorrectChecked
               ? 'bg-emerald-100 dark:bg-[#143D28] border-emerald-400 dark:border-emerald-600 text-emerald-950 dark:text-emerald-100'
               : 'bg-rose-100 dark:bg-[#4C1D24] border-rose-400 dark:border-rose-600 text-rose-950 dark:text-rose-100'
